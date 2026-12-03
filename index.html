@@ -1,0 +1,2924 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Arcero</title>
+<meta name="description" content="Engineering tools for project workflows, drawing markups and naming standards, for teams and individual designers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arcero">
+<meta property="og:title" content="Arcero: tools for the way engineering gets done">
+<meta property="og:description" content="Project workflows, drawing markups and naming standards, for engineering teams and individual designers.">
+<meta property="og:image" content="arcero-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-2%200%2018%2018'%20shape-rendering='crispEdges'%3E%3Cstyle%3Erect%7Bfill:%23000%7D%40media%20%28prefers-color-scheme:dark%29%7Brect%7Bfill:%23fff%7D%7D%3C/style%3E%3Crect%20x='2'%20y='0'%20width='2'%20height='1'/%3E%3Crect%20x='9'%20y='0'%20width='2'%20height='1'/%3E%3Crect%20x='2'%20y='1'%20width='2'%20height='1'/%3E%3Crect%20x='9'%20y='1'%20width='2'%20height='1'/%3E%3Crect%20x='0'%20y='2'%20width='4'%20height='1'/%3E%3Crect%20x='7'%20y='2'%20width='4'%20height='1'/%3E%3Crect%20x='0'%20y='3'%20width='4'%20height='1'/%3E%3Crect%20x='7'%20y='3'%20width='4'%20height='1'/%3E%3Crect%20x='0'%20y='4'%20width='11'%20height='1'/%3E%3Crect%20x='0'%20y='5'%20width='11'%20height='1'/%3E%3Crect%20x='0'%20y='6'%20width='3'%20height='1'/%3E%3Crect%20x='5'%20y='6'%20width='2'%20height='1'/%3E%3Crect%20x='9'%20y='6'%20width='2'%20height='1'/%3E%3Crect%20x='0'%20y='7'%20width='3'%20height='1'/%3E%3Crect%20x='5'%20y='7'%20width='2'%20height='1'/%3E%3Crect%20x='9'%20y='7'%20width='2'%20height='1'/%3E%3Crect%20x='0'%20y='8'%20width='14'%20height='1'/%3E%3Crect%20x='0'%20y='9'%20width='14'%20height='1'/%3E%3Crect%20x='0'%20y='10'%20width='3'%20height='1'/%3E%3Crect%20x='0'%20y='11'%20width='3'%20height='1'/%3E%3Crect%20x='0'%20y='12'%20width='11'%20height='1'/%3E%3Crect%20x='0'%20y='13'%20width='11'%20height='1'/%3E%3Crect%20x='0'%20y='14'%20width='11'%20height='1'/%3E%3Crect%20x='0'%20y='15'%20width='11'%20height='1'/%3E%3Crect%20x='2'%20y='16'%20width='2'%20height='1'/%3E%3Crect%20x='8'%20y='16'%20width='2'%20height='1'/%3E%3Crect%20x='2'%20y='17'%20width='2'%20height='1'/%3E%3Crect%20x='8'%20y='17'%20width='2'%20height='1'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+/* Layout: one quiet column on black — mark top-left, a large statement, three focus lines, a thin footer. */
+:root {
+  --bg: #000000;
+  --fg: #f5f5f5;
+  --muted: #8e8e8e;
+  --line: #262626;
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+header {
+  position: relative;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 28px;
+}
+.brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.brand svg { height: 16px; width: auto; display: block; }
+.brand span { text-box: trim-both cap alphabetic; }
+html, body { overflow-x: clip; }
+/* Full-bleed rule under the header. */
+header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  height: 3px;
+  transform: translateX(-50%);
+  background: var(--fg);
+}
+/* Folder tabs: they stand on the white rule; the open one is white and joins it. */
+.nav {
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: -25px;
+}
+.nav a {
+  position: relative;
+  z-index: 0;
+  display: block;
+  padding: 9px 20px 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0e0e0e;
+  border: 1px solid #333;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  transform: perspective(36px) rotateX(5deg);
+  transform-origin: bottom;
+  transition: background-color .2s, border-color .2s;
+}
+.nav a:hover { color: var(--fg); }
+.nav a:hover::before { background: #1a1a1a; border-color: #4a4a4a; }
+.nav a[aria-current="page"] { color: var(--bg); font-weight: 600; }
+.nav a[aria-current="page"]::before { background: var(--fg); border-color: var(--fg); }
+.nav a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
+.nav .short { display: none; }
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 72px;
+  padding-block: 12vh 80px;
+}
+h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(40px, 7vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.lede {
+  margin: 28px 0 0;
+  max-width: 34rem;
+  font-size: 18px;
+  color: var(--muted);
+}
+.focus {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.focus > li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+.tool-head { display: contents; }
+.focus li > p { grid-column: 2; align-self: start; }
+.focus h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+/* Aura orb: drawn on canvas each frame. Wavy edge, drifting colour pools, a lit cap over a dark terminator. */
+.orb {
+  width: 100px;
+  height: 100px;
+  margin: -22px;
+  display: block;
+  filter: blur(1.4px) saturate(1.1);
+  pointer-events: none;
+}
+.focus p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 38ch;
+}
+.tools { display: flex; flex-direction: column; gap: 20px; }
+.label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 32px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.cta:hover { opacity: .85; }
+.more {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.more:hover { border-color: var(--muted); }
+.more svg { width: 12px; height: 12px; transition: transform .25s; }
+.more:hover svg { transform: translateX(2px); }
+.more { text-decoration: none; }
+.cta:focus-visible, .more:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* How we can help page */
+.help { gap: 96px; padding-block: 6vh 80px; justify-content: flex-start; }
+.help-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
+  align-items: center;
+}
+.help-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.help-copy h1 { max-width: 16ch; font-size: clamp(36px, 5.4vw, 64px); }
+.help-copy .lede { margin: 0; }
+.visual {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.visual img { display: block; width: 100%; max-width: 420px; height: auto; }
+.ways { display: flex; flex-direction: column; gap: 20px; }
+.way-list {
+  list-style: none; margin: 0; padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px;
+}
+.way-list h2 { margin: 0 0 8px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; }
+.way-list p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 34ch; }
+.closing { display: flex; flex-direction: column; align-items: flex-start; }
+.closing h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; max-width: 18ch; text-wrap: balance; }
+.closing .lede { margin-top: 16px; }
+@media (max-width: 860px) {
+  .help-hero { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .visual { max-width: 460px; }
+  .way-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .help { gap: 64px; }
+}
+/* Booking page */
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.cta-row .cta { margin-top: 0; }
+.cta.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.cta.ghost:hover { border-color: var(--muted); opacity: 1; }
+.book { gap: 72px; padding-block: 6vh 80px; justify-content: flex-start; }
+.book-intro h1 { margin-top: 16px; max-width: 18ch; }
+.book-intro .lede { margin-top: 20px; }
+.facts {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.facts li { padding: 28px; min-width: 0; }
+.facts li + li { border-left: 1px solid var(--line); }
+.facts h2 { margin: 0 0 10px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.facts p { margin: 0; color: var(--muted); font-size: 16px; }
+.quote {
+  margin: 0; padding: 40px clamp(20px, 5vw, 64px);
+  border: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+}
+.quote blockquote { margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.5; letter-spacing: -0.01em; max-width: 44ch; text-wrap: balance; }
+.quote figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.quote figcaption span { color: var(--muted); }
+.booking {
+  display: flex; flex-direction: column;
+  border-top: 3px solid var(--fg); padding-top: 48px;
+}
+.booking-title { margin: 16px 0 0; font-size: clamp(30px, 4vw, 48px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
+.booking .lede { margin: 16px 0 40px; }
+.form, .form-done { display: flex; flex-direction: column; gap: 20px; min-width: 0; max-width: 760px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field label, .field legend { font-size: 14px; font-weight: 500; color: var(--fg); padding: 0; }
+.field legend { margin-bottom: 8px; }
+.opt { color: var(--muted); font-weight: 400; }
+.field input, .field textarea {
+  width: 100%; box-sizing: border-box;
+  background: #0d0d0d; color: var(--fg);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; font: 400 16px/1.4 var(--font);
+  transition: border-color .2s;
+}
+.field textarea { resize: vertical; min-height: 110px; }
+.field input::placeholder, .field textarea::placeholder { color: #5f5f5f; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--fg); }
+.field [aria-invalid="true"] { border-color: #e5484d; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-block; padding: 9px 14px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); font-size: 14px;
+  transition: all .2s;
+}
+.chip input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
+.form-error { margin: 0; color: #ff8589; font-size: 14px; }
+.submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 4px; }
+.submit { margin-top: 0; border: 0; cursor: pointer; font-family: var(--font); }
+.fine { color: var(--muted); font-size: 14px; }
+.form-done h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.03em; }
+.form-done p { margin: 0; color: var(--muted); font-size: 17px; max-width: 46ch; }
+.form-done .cta { align-self: flex-start; margin-top: 0; cursor: pointer; font-family: var(--font); }
+/* Homepage closing band */
+.home-close {
+  border-top: 1px solid var(--line); padding-top: 56px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.home-close h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; max-width: 20ch; text-wrap: balance; }
+.home-close .lede { margin-top: 16px; }
+@media (max-width: 860px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .book { gap: 56px; }
+}
+@media (max-width: 560px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .nav a { padding: 8px 12px 7px; font-size: 13px; }
+}
+@media (max-width: 440px) {
+  .nav { gap: 2px; }
+  .nav a { padding: 7px 9px 6px; font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .nav .long { display: none; }
+  .nav .short { display: inline; }
+}
+/* Tool pages */
+.tool-page { gap: 88px; padding-block: 6vh 80px; justify-content: flex-start; }
+.tool-hero { display: flex; align-items: center; gap: 36px; }
+.orb.hero { width: 150px; height: 150px; margin: -32px; flex: none; }
+.tool-hero-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tool-hero-copy h1 { max-width: none; font-size: clamp(38px, 5.6vw, 68px); }
+.tool-hero-copy .lede { margin: 0; }
+.diagram-block { display: flex; flex-direction: column; gap: 20px; }
+.diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #070707; }
+.caption { margin: 0; color: var(--muted); font-size: 15px; max-width: 60ch; }
+.explain {
+  display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 40px;
+  border-top: 1px solid var(--line); padding-top: 28px;
+}
+.explain h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.03em; }
+.explain-body { display: flex; flex-direction: column; gap: 16px; }
+.explain-body p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 60ch; }
+.way-list.feat svg { width: 26px; height: 26px; margin-bottom: 14px; fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.page-end { border-top: 3px solid var(--fg); padding-top: 48px; display: flex; flex-direction: column; align-items: flex-start; }
+.page-end h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+
+/* Workflow diagram */
+.wf { min-width: 880px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.wf-head, .wf-lane { display: grid; grid-template-columns: 220px repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.wf-head span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 0 4px 4px; }
+.wf-file { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #0e0e0e; }
+.wf-file svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.wf-file div { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.wf-file strong { font-size: 14px; font-weight: 600; }
+.wf-file span { font-size: 12px; color: var(--muted); }
+.wf-bar { display: block; height: 3px; border-radius: 3px; background: #262626; margin-top: 6px; overflow: hidden; }
+.wf-bar b { display: block; height: 100%; width: 0; background: var(--fg); transition: width .6s cubic-bezier(.37,0,.63,1); }
+.wf-cell {
+  position: relative; display: flex; align-items: center; padding: 10px 12px;
+  border: 1px dashed #2c2c2c; border-radius: 12px; color: #4a4a4a;
+  transition: border-color .4s, background-color .4s, color .4s;
+}
+.wf-cell em { font-style: normal; font-size: 13px; }
+.wf-cell::after {
+  content: ""; position: absolute; top: 8px; right: 8px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--fg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+  transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1);
+}
+.wf-cell.active { border-style: solid; border-color: var(--fg); color: var(--fg); box-shadow: 0 0 0 4px rgba(245,245,245,.06); }
+.wf-cell.done { border-style: solid; border-color: #3a3a3a; background: #121212; color: var(--fg); }
+.wf-cell.done::after { transform: scale(1); }
+.wf-package {
+  margin-top: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  padding: 18px 20px; border: 1px dashed #2c2c2c; border-radius: 14px; transition: border-color .5s, background-color .5s;
+}
+.wf-pack-icon svg { width: 40px; height: 40px; fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linejoin: round; transition: stroke .4s; }
+.wf-pack-body strong { font-size: 15px; font-weight: 600; }
+.wf-pack-body ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.wf-pack-body li {
+  font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid #262626; color: #4a4a4a;
+  opacity: .5; transform: translateY(4px); transition: all .45s cubic-bezier(.37,0,.63,1);
+}
+.wf-pack-body li.in { opacity: 1; transform: none; color: var(--fg); border-color: #444; }
+.wf-status { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.wf-status-done { display: none; }
+.wf-package.complete { border-style: solid; border-color: var(--fg); background: #101010; }
+.wf-package.complete .wf-pack-icon svg { stroke: var(--fg); }
+.wf-package.complete .wf-status-wait { display: none; }
+.wf-package.complete .wf-status-done { display: inline; color: var(--fg); font-weight: 600; }
+
+/* Markup diagram */
+.mk { display: block; width: 100%; max-width: 920px; margin: 0 auto; min-width: 640px; height: auto; font-family: var(--font); }
+.mk-frame { fill: #0b0b0b; stroke: #262626; }
+.mk-ink-fill { fill: var(--muted); }
+.mk-file { fill: var(--fg); font-size: 14px; font-weight: 600; }
+.mk-pill { fill: none; stroke: #444; }
+.mk-pilltext { fill: var(--fg); font-size: 11px; font-weight: 600; text-anchor: middle; }
+.mk-btn rect { fill: none; stroke: #3a3a3a; }
+.mk-btn text { fill: var(--muted); font-size: 12px; font-weight: 500; text-anchor: middle; }
+.mk-tool { fill: transparent; }
+.mk-ticon { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.mk-paper { fill: #f3f2ee; }
+.mk-dwg { fill: none; stroke: #1d1d1d; stroke-width: 1.6; stroke-linejoin: round; }
+.mk-dwg .mk-dwg-fill { fill: #1d1d1d; stroke: none; }
+.mk-lbl { fill: #1d1d1d; stroke: none; font-size: 11px; font-weight: 600; }
+.mk-sm { fill: #555; stroke: none; font-size: 9px; letter-spacing: .03em; }
+.mk-cloud { fill: none; stroke: #ff5a4f; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mk-pin circle { fill: #ff5a4f; }
+.mk-pin text { fill: #fff; font-size: 11px; font-weight: 700; }
+.mk-pin { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.mk-card rect:first-child { fill: #121212; stroke: #333; }
+.mk-meta { fill: #8e8e8e; font-size: 10px; }
+.mk-cmt { fill: #f5f5f5; font-size: 12px; font-weight: 600; }
+.mk-chip { fill: rgba(255,90,79,.16); }
+.mk-chiptext { fill: #ff8a80; font-size: 9.5px; font-weight: 600; }
+.mk-card { opacity: 0; }
+.mk-pen { fill: none; stroke: #ff5a4f; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mk-pentext { fill: #ff5a4f; font-size: 11px; font-weight: 700; letter-spacing: .04em; opacity: 0; }
+.mk-toast { opacity: 0; }
+.mk-toast rect { fill: #111; }
+.mk-toast text { fill: #f5f5f5; font-size: 12px; font-weight: 500; }
+.mk-toast-tick { fill: none; stroke: #f5f5f5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mk-revc { opacity: 0; }
+
+.mk .mk-cloud { animation: mkCloud 14s infinite; }
+.mk .mk-pin { animation: mkPin 14s infinite; }
+.mk .mk-card { animation: mkCard 14s infinite; }
+.mk .mk-pen { animation: mkPen 14s infinite; }
+.mk .mk-pentext { animation: mkPenText 14s infinite; }
+.mk .mk-toast { animation: mkToast 14s infinite; }
+.mk .mk-revb { animation: mkRevB 14s infinite; }
+.mk .mk-revc { animation: mkRevC 14s infinite; }
+.mk .t-cloud { animation: mkTCloud 14s infinite; }
+.mk .t-comment { animation: mkTComment 14s infinite; }
+.mk .t-pen { animation: mkTPen 14s infinite; }
+.mk .mk-export rect { animation: mkExport 14s infinite; }
+.mk .mk-import rect { animation: mkImport 14s infinite; }
+
+@keyframes mkImport { 0%, 1% { fill: transparent; } 3%, 7% { fill: #2a2a2a; } 9%, 100% { fill: transparent; } }
+@keyframes mkTCloud { 0%, 8% { fill: transparent; } 10%, 24% { fill: #262626; } 26%, 100% { fill: transparent; } }
+@keyframes mkCloud { 0%, 11% { stroke-dashoffset: 1; opacity: 1; } 24%, 88% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mkTComment { 0%, 26% { fill: transparent; } 28%, 42% { fill: #262626; } 44%, 100% { fill: transparent; } }
+@keyframes mkPin { 0%, 29% { transform: scale(0); opacity: 1; } 32% { transform: scale(1.2); } 34%, 88% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes mkCard { 0%, 34% { opacity: 0; transform: translateY(8px); } 40%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@keyframes mkTPen { 0%, 44% { fill: transparent; } 46%, 60% { fill: #262626; } 62%, 100% { fill: transparent; } }
+@keyframes mkPen { 0%, 47% { stroke-dashoffset: 1; opacity: 1; } 58%, 88% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mkPenText { 0%, 58% { opacity: 0; } 62%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes mkToast { 0%, 68% { opacity: 0; transform: translateY(6px); } 72%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+@keyframes mkRevB { 0%, 70% { opacity: 1; } 72%, 94% { opacity: 0; } 97%, 100% { opacity: 1; } }
+@keyframes mkRevC { 0%, 70% { opacity: 0; } 72%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes mkExport { 0%, 76% { fill: transparent; } 78%, 86% { fill: #2a2a2a; } 88%, 100% { fill: transparent; } }
+
+/* Standard creator diagram */
+.sc { min-width: 720px; padding: 32px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; }
+.sc-tag { display: flex; align-items: flex-start; justify-content: center; gap: 6px; flex-wrap: nowrap; }
+.sc-seg { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sc-seg b {
+  display: block; min-width: 46px; text-align: center; padding: 12px 12px; box-sizing: border-box;
+  border: 1px dashed #2c2c2c; border-radius: 10px; color: transparent;
+  font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.02em;
+  transition: color .4s, border-color .4s, background-color .4s, transform .4s cubic-bezier(.3,1.5,.5,1);
+}
+.sc-seg small { font-size: 11px; color: #3c3c3c; text-transform: uppercase; letter-spacing: .06em; transition: color .4s; }
+.sc-seg.in b { color: var(--fg); border-style: solid; border-color: #3a3a3a; background: #111; }
+.sc-seg.now b { border-color: var(--fg); transform: translateY(-3px); }
+.sc-seg.in small { color: var(--muted); }
+.sc-dash { font-size: clamp(20px, 2.4vw, 28px); padding-top: 12px; color: #333; }
+.sc-table { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sc-thead, .sc-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 120px; gap: 12px; padding: 12px 16px; align-items: center; }
+.sc-thead { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; background: #0e0e0e; }
+.sc-row { border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); opacity: .25; transition: opacity .45s, background-color .45s; }
+.sc-row.in { opacity: 1; }
+.sc-row.now { background: #121212; }
+.sc-code { color: var(--fg); font-weight: 600; letter-spacing: .01em; }
+.sc-ok { justify-self: start; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid #333; color: var(--fg); }
+.sc-badge {
+  margin: 0; align-self: flex-start; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s;
+}
+.sc-badge.in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .tool-hero { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .orb.hero { margin: -32px -32px -32px -40px; }
+  .explain { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tool-page { gap: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk * { animation: none !important; }
+  .mk-cloud, .mk-pen { stroke-dashoffset: 0; }
+  .mk-pin { transform: none; }
+  .mk-card, .mk-pentext, .mk-toast, .mk-revc { opacity: 1; }
+  .mk-revb { opacity: 0; }
+}
+/* Ocean grain gradient on the hero word */
+.ocean {
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background:
+    var(--noise),
+    linear-gradient(100deg, #e3f0fc 0%, #8fc3f2 20%, #4f9fe8 42%, #bfe1fb 58%, #6fb2ee 78%, #dcecfb 100%);
+  background-size: 160px 160px, 220% 100%;
+  background-blend-mode: overlay, normal;
+  padding: .02em .08em .2em .02em;
+  margin: -.02em -.08em -.2em -.02em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #cfe6fb;
+  filter: drop-shadow(0 0 14px rgba(110, 180, 245, .26));
+  animation: oceanDrift 14s cubic-bezier(.37,0,.63,1) infinite alternate;
+}
+@keyframes oceanDrift { from { background-position: 0 0, 0% 50%; } to { background-position: 0 0, 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .ocean { animation: none; } }
+/* Footer links and privacy page */
+.foot-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.foot-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.foot-links a:hover { color: var(--fg); }
+.foot-links a:focus-visible, .fine a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.foot-email { user-select: all; }
+.fine a { color: var(--fg); }
+.form > .fine { margin: 0; }
+.legal { gap: 48px; padding-block: 6vh 80px; justify-content: flex-start; }
+.legal-head h1 { margin-top: 16px; }
+.legal-head .lede { margin-top: 12px; font-size: 15px; }
+.legal-list { margin: 0; border-top: 1px solid var(--line); }
+.legal-list div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.legal-list dt { font-weight: 600; font-size: 16px; }
+.legal-list dd { margin: 0; color: var(--muted); font-size: 16px; max-width: 60ch; }
+@media (max-width: 640px) { .legal-list div { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+@media (max-width: 720px) {
+  .focus { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  main { gap: 56px; padding-block: 8vh 56px; }
+}
+/* Sticky header with a blurred, full-width backdrop */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; isolation: isolate; }
+header::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: #000; }
+.tools { scroll-margin-top: 120px; }
+
+/* First-load intro: rule draws across, headline rises word by word */
+.word { display: inline-block; }
+.intro .word { animation: wordIn .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 55ms + .25s); }
+.intro .hero-copy .lede { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) .75s both; }
+.intro .hero-copy .cta-row { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) .9s both; }
+@keyframes wordIn { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Page change */
+.view-in { animation: viewIn .32s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Tool cards: whole card is clickable and reacts on hover */
+.focus > li { position: relative; padding: 18px; margin: -18px; border-radius: 16px; transition: background-color .3s; }
+.focus > li:hover { background: #0b0b0b; }
+.focus > li .orb { transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s; }
+.focus > li:hover .orb { transform: scale(1.14); filter: blur(1.2px) saturate(1.25) brightness(1.15); }
+.more::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.focus > li:hover .more { border-color: var(--muted); }
+.focus > li:hover .more svg { transform: translateX(3px); }
+.more svg { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+
+.site-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-top: 1px solid var(--line); margin-top: 24px; padding-block: 24px 32px;
+  font-size: 13px; color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro .word, .intro .hero-copy .lede, .intro .hero-copy .cta-row, .view-in { animation: none !important; }
+}
+/* Publications */
+.pubs { gap: 48px; padding-block: 6vh 80px; justify-content: flex-start; }
+.pubs-head { display: flex; flex-direction: column; gap: 28px; }
+.pub-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.pub-filter {
+  font: 500 14px/1 var(--font); color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: all .2s;
+}
+.pub-filter:hover { color: var(--fg); border-color: #444; }
+.pub-filter[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pub-filter:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.pub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+.pub-card { display: flex; flex-direction: column; gap: 14px; color: var(--fg); text-decoration: none; min-width: 0; }
+.pub-card .cover { aspect-ratio: 16 / 10; border-radius: 14px; transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s; }
+.pub-card:hover .cover { transform: scale(1.015); filter: brightness(1.12) saturate(1.1); }
+.pub-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; border-radius: 14px; }
+.pub-card .pub-meta { font-size: 13px; color: var(--muted); margin: 0; }
+.pub-card h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+.pub-card p.pub-sum { margin: 0; color: var(--muted); font-size: 15px; max-width: 46ch; }
+.pub-card .pub-text { display: flex; flex-direction: column; gap: 8px; }
+
+.pub-empty { margin: 0; color: var(--muted); }
+.pub-hero { aspect-ratio: 21 / 9; width: 100%; border-radius: 16px; }
+.pub-grid:empty { display: none; }
+.cover {
+  position: relative; overflow: hidden; background: #0c0c0c;
+  background-image:
+    radial-gradient(60% 75% at var(--x1, 30%) var(--y1, 70%), var(--c1) 0%, transparent 65%),
+    radial-gradient(55% 70% at var(--x2, 72%) var(--y2, 30%), var(--c2) 0%, transparent 62%),
+    radial-gradient(45% 55% at var(--x3, 55%) var(--y3, 85%), var(--c3) 0%, transparent 60%);
+}
+.cover::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.cover.ember { --c1: #f08ad6; --c2: #e2a24e; --c3: #d8421f; }
+.cover.tide { --c1: #8fe3ff; --c2: #2f62f0; --c3: #4fa2c4; }
+.cover.bloom { --c1: #ff86d8; --c2: #8f62ff; --c3: #c2379f; }
+.cover.dusk {
+  --c1: #ff8a3a; --c2: #7c45ff; --c3: #e0582a;
+  background-image:
+    radial-gradient(42% 58% at 16% 26%, var(--c2) 0%, transparent 62%),
+    radial-gradient(66% 78% at 82% 78%, var(--c1) 0%, transparent 64%),
+    radial-gradient(30% 40% at 58% 14%, var(--c3) 0%, transparent 60%);
+}
+/* Reading a publication: the header stays at the top instead of following you down. */
+.reading header { position: relative; }
+.post { padding-block: 6vh 80px; justify-content: flex-start; }
+.post-article { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.post-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; max-width: 820px; }
+.post-meta { margin: 0; display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 14px; }
+.post-cat { color: var(--muted); text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.post-cat:hover { color: var(--fg); border-color: #444; }
+.post-head h1 { max-width: 18ch; font-size: clamp(36px, 5.4vw, 64px); }
+.post-sub { margin: 0; max-width: 46ch; color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; text-wrap: balance; }
+.post-share { display: flex; gap: 8px; margin-top: 4px; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 13px/1 var(--font); cursor: pointer; transition: all .2s;
+}
+.share-btn svg { width: 14px; height: 14px; }
+.share-btn:hover { color: var(--fg); border-color: #444; }
+.share-btn:focus-visible, .post-cat:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.post-cover { width: 100%; max-width: 1100px; aspect-ratio: 16 / 8; border-radius: 18px; margin-block: 48px 56px; }
+.post-body { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 680px; }
+.post-body p { margin: 0; font-size: 18px; line-height: 1.7; color: #d2d2d2; }
+.post-body h2 { margin: 26px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; color: var(--fg); }
+.post-body blockquote {
+  margin: 18px 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--fg);
+  font-size: clamp(21px, 2.2vw, 26px); line-height: 1.4; letter-spacing: -0.015em; color: var(--fg); text-wrap: balance;
+}
+.post-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; color: #d2d2d2; font-size: 18px; line-height: 1.6; }
+.post-body li b { color: var(--fg); font-weight: 600; }
+.post-end { width: 100%; max-width: 680px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; }
+.post-byline { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.post-byline span { color: var(--muted); }
+.post-byline b { font-weight: 600; }
+.post-end .cta-row { margin-top: 0; }
+@media (max-width: 860px) {
+  .pub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .pub-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Download demo buttons */
+.card-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.card-actions .more { margin-top: 0; }
+.dl {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+  border-radius: 999px; background: var(--fg); color: var(--bg);
+  font: 500 14px/1 var(--font); text-decoration: none; transition: opacity .2s;
+}
+.dl:hover { opacity: .85; }
+.dl svg, .dl-cta svg { width: 12px; height: 12px; }
+.dl:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.dl-cta { gap: 10px; }
+.hero-dl { margin-top: 8px; }
+/* Homepage: announcement pill */
+#home { gap: 104px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px;
+  padding: 7px 14px 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: 13px; text-decoration: none; transition: border-color .2s, color .2s;
+}
+.pill:hover { color: var(--fg); border-color: #444; }
+.pill:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.pill svg { width: 11px; height: 11px; transition: transform .25s; }
+.pill:hover svg { transform: translateX(2px); }
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background: #5fd4a8; box-shadow: 0 0 0 3px rgba(95, 212, 168, .15); }
+.pill-sep { width: 1px; height: 12px; background: var(--line); }
+.intro .pill { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) .1s both; }
+
+/* Homepage: product preview */
+.mock { margin: -32px 0 0; }
+.m-win {
+  border: 1px solid #262626; border-radius: 16px; overflow: hidden; background: #070707;
+  box-shadow: 0 40px 120px -40px rgba(79, 159, 232, .18), 0 0 0 1px rgba(255,255,255,.02) inset;
+  font-size: 13px; color: var(--muted);
+}
+.intro .m-win { animation: fadeUp 1s cubic-bezier(.2,.7,.2,1) .9s both; }
+.m-chrome { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid #1c1c1c; background: #0b0b0b; }
+.m-chrome span { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2a; }
+.m-chrome em { margin: 0 auto; font-style: normal; font-size: 12px; padding: 4px 14px; border-radius: 6px; background: #141414; color: #7a7a7a; }
+.m-top { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #1c1c1c; }
+.m-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 600; letter-spacing: -0.02em; font-size: 14px; }
+.m-brand svg { height: 11px; width: auto; }
+.m-crumb { color: #7a7a7a; }
+.m-crumb i { font-style: normal; margin: 0 6px; color: #444; }
+.m-sync { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.m-live { width: 6px; height: 6px; border-radius: 50%; background: #5fd4a8; animation: livePulse 2.4s ease-in-out infinite; }
+@keyframes livePulse { 50% { box-shadow: 0 0 0 4px rgba(95, 212, 168, .12); opacity: .6; } }
+.m-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.m-side { display: flex; flex-direction: column; gap: 2px; padding: 18px 12px; border-right: 1px solid #1c1c1c; }
+.m-h { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: #5f5f5f; padding: 10px 8px 6px; }
+.m-side .m-h:first-child { padding-top: 0; }
+.m-link { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 7px; color: #8a8a8a; }
+.m-link.on { background: #141414; color: var(--fg); }
+.m-dot { width: 7px; height: 7px; border-radius: 50%; }
+.m-dot.ember { background: radial-gradient(circle at 30% 30%, #f2b6d6, #d8421f); }
+.m-dot.tide { background: radial-gradient(circle at 30% 30%, #cdeeff, #2f62f0); }
+.m-dot.bloom { background: radial-gradient(circle at 30% 30%, #f6cdfa, #c2379f); }
+.m-main { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.m-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.m-head .m-h { padding: 0 0 6px; }
+.m-title { color: var(--fg); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.m-prog { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-size: 12px; min-width: 160px; }
+.m-prog i { display: block; width: 100%; height: 4px; border-radius: 4px; background: #1e1e1e; overflow: hidden; }
+.m-prog b { display: block; height: 100%; width: 62%; background: var(--fg); border-radius: 4px; }
+.intro .m-prog b { animation: progIn 1.6s cubic-bezier(.2,.7,.2,1) 1.5s both; }
+@keyframes progIn { from { width: 0; } }
+.m-table { border: 1px solid #1c1c1c; border-radius: 10px; overflow: hidden; }
+.m-row {
+  display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .7fr);
+  gap: 12px; align-items: center; padding: 11px 14px; border-top: 1px solid #1c1c1c;
+}
+.m-row:first-child { border-top: 0; }
+.m-th { background: #0b0b0b; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: #5f5f5f; }
+.m-file { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.m-file b { color: var(--fg); font-weight: 600; font-size: 13px; }
+.m-file i { font-style: normal; font-size: 12px; color: #7a7a7a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-rev, .m-due { font-variant-numeric: tabular-nums; }
+.m-status { justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid #2a2a2a; white-space: nowrap; }
+.m-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.s-ok { color: #5fd4a8; border-color: rgba(95, 212, 168, .3); }
+.s-mk { color: #6fb2ee; border-color: rgba(111, 178, 238, .3); }
+.s-todo { color: #8a8a8a; }
+.s-rev { color: #f2b13d; border-color: rgba(242, 177, 61, .3); }
+.m-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; }
+.m-btn { padding: 8px 14px; border-radius: 999px; background: #1a1a1a; color: #6a6a6a; border: 1px solid #262626; font-weight: 500; }
+
+/* Homepage: problem and solution */
+.ps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ps-col { border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.ps-col:last-child { background: #0b0b0b; }
+.ps-col h2 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; max-width: 18ch; text-wrap: balance; }
+.ps-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+.ps-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.ps-list li::before {
+  content: ""; width: 20px; height: 20px; border-radius: 50%; margin-top: 1px;
+  background-position: center; background-repeat: no-repeat; background-size: 10px;
+}
+.ps-list.no li { color: var(--muted); }
+.ps-list.no li::before { border: 1px solid #333; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5l5 5M7.5 2.5l-5 5' stroke='%238e8e8e' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ps-list.yes li { color: var(--fg); }
+.ps-list.yes li::before { background-color: var(--fg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2 4-4.4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* Homepage: built for */
+.built { display: flex; flex-direction: column; gap: 18px; }
+.chips-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips-row li { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: #cfcfcf; }
+
+@media (max-width: 860px) {
+  #home { gap: 72px; }
+  .ps { grid-template-columns: minmax(0, 1fr); }
+  .ps-col { padding: 24px; }
+  .m-body { grid-template-columns: minmax(0, 1fr); }
+  .m-side, .m-type, .m-due, .m-crumb { display: none; }
+  .m-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, .7fr) minmax(0, 1.4fr); }
+  .m-main { padding: 16px; }
+  .mock { margin-top: -16px; }
+}
+@media (max-width: 560px) {
+  .pill-a, .pill-sep { display: none; }
+}
+
+@media (max-width: 480px) {
+  .m-rev { display: none; }
+  .m-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .m-head { flex-direction: column; align-items: flex-start; }
+  .m-prog { align-items: flex-start; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro .pill, .intro .m-win, .intro .m-prog b, .m-live { animation: none !important; }
+}
+/* Apple-style homepage: one idea per screen, centred, big type, few words */
+#home.apple { gap: 0; padding-block: 0 40px; }
+.apple > section, .apple > .ap-tools > section { padding-block: clamp(88px, 14vh, 160px); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.ap-hero { min-height: min(78vh, 760px); justify-content: center; padding-top: clamp(72px, 12vh, 140px) !important; }
+.ap-hero h1 {
+  max-width: none; font-size: clamp(52px, 10.5vw, 136px); font-weight: 600;
+  letter-spacing: -0.055em; line-height: .98;
+}
+.ap-hero .lede { margin: 28px auto 0; font-size: clamp(18px, 1.7vw, 22px); max-width: 32ch; }
+.ap-hero .cta-row { justify-content: center; align-items: center; gap: 28px; margin-top: 40px; }
+.ap-link {
+  display: inline-flex; align-items: center; gap: 6px; color: #6fb2ee; text-decoration: none;
+  font-size: clamp(16px, 1.4vw, 19px); font-weight: 500;
+}
+.ap-link svg { width: 12px; height: 12px; transition: transform .25s; }
+.ap-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ap-link:hover svg { transform: translateX(2px); }
+.ap-link:focus-visible { outline: 2px solid #6fb2ee; outline-offset: 4px; border-radius: 4px; }
+.ap-statement { gap: clamp(48px, 7vh, 80px); }
+.ap-statement h2, .ap-tool h2, .ap-close h2 {
+  margin: 0; font-weight: 600; letter-spacing: -0.05em; line-height: 1;
+  font-size: clamp(40px, 7vw, 96px); text-wrap: balance;
+}
+.ap-statement h2 { color: var(--fg); }
+.ap-mock { width: 100%; max-width: 1100px; margin: 0; text-align: left; }
+@supports (animation-timeline: view()) {
+  .ap-mock .m-win { animation: macReveal linear both !important; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  @keyframes macReveal { from { transform: scale(.88) translateY(40px); } to { transform: none; } }
+}
+.ap-tools { display: flex; flex-direction: column; scroll-margin-top: 80px; }
+.ap-tool { border-top: 1px solid #141414; }
+.orb.big { width: 260px; height: 260px; margin: -40px auto 0; flex: none; }
+.orb.big[data-orb="ember"] { filter: blur(1.4px) saturate(1.15) drop-shadow(0 0 26px rgba(240, 110, 70, .55)) drop-shadow(0 0 60px rgba(216, 66, 31, .3)); }
+.orb.big[data-orb="tide"] { filter: blur(1.4px) saturate(1.15) drop-shadow(0 0 26px rgba(80, 150, 255, .55)) drop-shadow(0 0 60px rgba(47, 98, 240, .3)); }
+.orb.big[data-orb="bloom"] { filter: blur(1.4px) saturate(1.15) drop-shadow(0 0 26px rgba(240, 110, 220, .55)) drop-shadow(0 0 60px rgba(194, 55, 159, .3)); }
+.ap-tool h2 { font-size: clamp(36px, 6vw, 80px); margin-top: -8px; }
+.ap-sub { margin: 18px 0 0; color: var(--muted); font-size: clamp(18px, 1.8vw, 24px); max-width: 30ch; text-wrap: balance; }
+.ap-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 28px; }
+.ap-for { margin: 0 auto; padding-block: 24px clamp(64px, 10vh, 120px); max-width: 52ch; text-align: center; color: #6e6e6e; font-size: 15px; }
+.ap-close { border-top: 1px solid #141414; }
+.ap-close h2 { font-size: clamp(56px, 10vw, 128px); }
+.ap-close .cta-row { justify-content: center; margin-top: 36px; }
+@media (max-width: 560px) {
+  .ap-hero .cta-row { flex-direction: column; gap: 20px; }
+  .orb.big { width: 200px; height: 200px; margin-top: -30px; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-mock .m-win { animation: none !important; } }
+/* Tool icons: solid marks cut from the Arcero block language, on a dark app-icon tile */
+:root { --ink: #ffffff; }
+.glyph { display: block; overflow: visible; flex: none; }
+.glyph.big { width: 168px; height: 168px; margin: 0 auto 28px; }
+.glyph.hero { width: 112px; height: 112px; }
+.glyph.mini { width: 13px; height: 13px; }
+.glyph .tile { display: none; }
+.glyph.big .tile, .glyph.hero .tile { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .6)); }
+.glyph .m-part { fill: var(--ink); }
+.glyph .mk-delta { fill: none; }
+.tool-hero .glyph.hero { margin: 0; }
+.m-dot { display: none; }
+.m-link .glyph.mini { opacity: .85; }
+.m-link .glyph.mini .m-part { fill: currentColor; }
+
+/* Motion: each mark settles into place with the logo's snap, holds, then rests. */
+.glyph .wf-sheet { stroke: var(--bg); stroke-width: 7; paint-order: stroke; }
+.glyph.mini .wf-sheet { stroke: #0b0b0b; stroke-width: 9; }
+.glyph.big .wf-sheet, .glyph.hero .wf-sheet { animation: wfFan 6s cubic-bezier(.25,1.4,.35,1) infinite; }
+.glyph .wf-sheet[style*="--i:0"] { --dx: 17px; }
+.glyph .wf-sheet[style*="--i:2"] { --dx: -17px; }
+@keyframes wfFan { 0%, 8% { transform: translate(var(--dx, 0), var(--dx, 0)); } 24%, 100% { transform: none; } }
+.glyph.big .mk-mark, .glyph.hero .mk-mark { transform-origin: 100px 100px; animation: mkBreathe 4.8s ease-in-out infinite; }
+@keyframes mkBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.glyph .sc-field { fill: var(--bg); }
+.glyph.mini .sc-field { fill: #0b0b0b; }
+.glyph.big .sc-field, .glyph.hero .sc-field { animation: scField 6s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); }
+@keyframes scField { 0%, 6% { opacity: 0; } 16%, 82% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph .wf-sheet, .glyph .mk-mark, .glyph .sc-field { animation: none !important; }
+}
+.icon-row { display: flex; gap: 28px; justify-content: center; margin-bottom: 36px; }
+.glyph.row { width: 44px; height: 44px; }
+@media (max-width: 560px) { .icon-row { gap: 20px; } .glyph.row { width: 36px; height: 36px; } }
+/* Hero: headline on the left, the T1CK team at work on the right */
+.apple > .ap-hero {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px;
+  align-items: center; text-align: left;
+}
+.ap-hero .hero-text { min-width: 0; }
+.ap-hero h1 { font-size: clamp(48px, 7.4vw, 108px); }
+.ap-hero .lede { margin: 28px 0 0; }
+.ap-hero .cta-row { justify-content: flex-start; }
+.t1ck { margin: 0; min-width: 0; display: flex; justify-content: center; }
+#t1ck-scene { display: block; image-rendering: pixelated; image-rendering: crisp-edges; max-width: 100%; }
+@media (max-width: 860px) {
+  .apple > .ap-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 560px) { .ap-hero .cta-row { align-items: flex-start; } }
+/* T1CK around the site */
+.t1ck { flex-direction: column; align-items: center; gap: 14px; }
+.t1ck-hint { font-size: 12px; color: #4a4a4a; letter-spacing: .02em; }
+.t1ck-sort canvas, .done-t1ck, .lost-t1ck, .foot-walk canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; max-width: 100%; }
+.done-t1ck { align-self: flex-start; }
+.t1ck-sort { max-width: 560px; }
+/* Services scene runs on to the right edge so the client crate sits out past the column. */
+.help-hero .t1ck-sort {
+  width: auto; max-width: none; justify-content: flex-start;
+  margin-right: calc(-1 * (max(0px, (100vw - 1200px) / 2) + max(24px, env(safe-area-inset-right, 0px))));
+}
+.foot-walk { margin-top: 24px; line-height: 0; overflow: hidden; }
+.foot-walk + .site-foot { margin-top: 0; }
+/* 404 */
+.lost { align-items: center; justify-content: center; text-align: center; padding-block: 10vh 80px; min-height: 68vh; gap: 0; }
+.lost .label { margin-top: 40px; }
+.lost h1 { margin: 16px auto 0; max-width: none; font-size: clamp(40px, 7vw, 88px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; text-wrap: balance; }
+.lost .lede { margin: 20px auto 0; }
+.lost .cta-row { justify-content: center; margin-top: 36px; }
+
+/* Tool pages, Apple style: one centred column, big type, quiet dividers */
+.tool-page { gap: 0; padding-block: 0 40px; }
+.tool-page > section { padding-block: clamp(80px, 13vh, 150px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tool-page > section + section { border-top: 1px solid #141414; }
+.tool-page > .tool-hero { flex-direction: column; align-items: center; gap: 0; min-height: min(72vh, 700px); justify-content: center; padding-top: clamp(72px, 12vh, 140px); }
+.tool-page .tool-hero .glyph.hero { width: 168px; height: 168px; margin: 0 auto 28px; }
+.tool-page .tool-hero-copy { align-items: center; gap: 0; }
+.tool-page .tool-hero-copy h1 { margin: 14px 0 0; font-size: clamp(48px, 9vw, 120px); font-weight: 600; letter-spacing: -0.055em; line-height: .98; text-wrap: balance; }
+.tool-page .tool-hero-copy .lede { margin: 26px auto 0; font-size: clamp(18px, 1.7vw, 22px); max-width: 30ch; }
+.tool-page .cta-row { justify-content: center; margin-top: 40px; }
+.tool-page > .diagram-block { align-items: stretch; gap: 28px; }
+.tool-page .diagram-scroll { text-align: left; }
+.tool-page .caption { margin: 0 auto; }
+.tool-page .way-list { width: 100%; text-align: center; border-top: 0; padding-top: 12px; }
+.tool-page .way-list p { margin-inline: auto; }
+.tool-page .way-list.feat svg { margin: 0 auto 14px; }
+.tool-page .way-list h2 { font-size: clamp(22px, 2.4vw, 30px); }
+.tool-page > .ways { gap: 32px; }
+.tool-page > .page-end { border-top: 1px solid #141414; padding-top: clamp(80px, 13vh, 150px); align-items: center; }
+.tool-page > .page-end h2 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; max-width: 16ch; text-wrap: balance; }
+@media (max-width: 860px) {
+  .tool-page > .tool-hero { align-items: center; min-height: 0; }
+  .tool-page .tool-hero .glyph.hero { width: 136px; height: 136px; }
+}
+@media (max-width: 560px) {
+  .tool-page .cta-row { flex-direction: column; align-items: center; }
+}
+
+/* Arcero mark in front of each tool name, cap height, sitting on the baseline */
+.tool-name { white-space: nowrap; }
+.tool-logo { display: inline-block; height: .727em; width: .582em; vertical-align: 0; margin-right: .2em; fill: currentColor; overflow: visible; }
+/* Home tab: the Arcero tab stands alone on the left of the rule */
+header { align-items: flex-end; }
+header .brand {
+  position: relative; z-index: 0; align-self: flex-end; margin-bottom: -25px;
+  padding: 10px 22px 9px; font-size: 19px; color: var(--muted); transition: color .2s;
+}
+header .brand::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #0e0e0e; border: 1px solid #333; border-bottom: 0; border-radius: 10px 10px 0 0;
+  transform: perspective(40px) rotateX(4deg); transform-origin: bottom;
+  transition: background-color .2s, border-color .2s;
+}
+header .brand svg { height: 14px; }
+header .brand:hover { color: var(--fg); }
+header .brand:hover::before { background: #1a1a1a; border-color: #4a4a4a; }
+header .brand[aria-current="page"] { color: var(--bg); }
+header .brand[aria-current="page"]::before { background: var(--fg); border-color: var(--fg); }
+header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 760px) { header .brand { padding: 10px 14px 9px; font-size: 16px; gap: 8px; } header .brand svg { height: 12px; } }
+@media (max-width: 440px) { header { gap: 8px; } header .brand { padding: 9px 10px 8px; font-size: 14px; gap: 6px; } header .brand svg { height: 10px; } }
+
+/* Tab switch: the open sheet slides back behind the rule, the next slides out from under it */
+.sheet-out { animation: sheetOut .17s cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
+.sheet-in { animation: sheetIn .52s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes sheetOut { to { opacity: 0; transform: translateY(-28px); } }
+@keyframes sheetIn { 0% { opacity: 0; transform: translateY(-44px); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.foot-in { animation: footIn .4s ease .18s both; }
+@keyframes footIn { from { opacity: 0; } }
+.tab-pop { animation: tabPop .3s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes tabPop { from { transform: translateY(5px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet-out, .sheet-in, .foot-in, .tab-pop { animation: none !important; } }
+/* Hero T1CK office: pushed flush to the right edge of the window, so its platforms run off the page. */
+.ap-hero .t1ck {
+  align-items: flex-end;
+  margin-right: calc(-1 * (max(0px, (100vw - 1200px) / 2) + max(24px, env(safe-area-inset-right, 0px))));
+}
+
+/* Roadmap: one centred column, a rail down the left, solid for what exists and dashed for what is coming */
+.road { gap: 0; padding-block: 0 40px; justify-content: flex-start; align-items: center; }
+.road-hero { padding-block: clamp(80px, 13vh, 150px) clamp(48px, 8vh, 96px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.road-hero h1 { margin-top: 14px; max-width: none; font-size: clamp(48px, 9vw, 120px); font-weight: 600; letter-spacing: -0.055em; line-height: .98; text-wrap: balance; }
+.road-hero .lede { margin: 26px auto 0; font-size: clamp(18px, 1.7vw, 22px); max-width: 36ch; }
+.road-line { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 760px; }
+.road-line > li { position: relative; padding-left: 64px; }
+.road-line > li::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; border-left: 2px dashed #2e2e2e; }
+.road-line > li.now::before, .road-line > .road-here::before { border-left: 2px solid var(--fg); }
+.road-line > .road-here::before { bottom: 50%; }
+.road-line > li:first-child::before { top: 14px; }
+.road-line > li:last-child::before { bottom: auto; height: 34px; }
+.road-phase { padding-block: 40px 8px; }
+.road-phase span { font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.road-phase.now span { color: var(--fg); }
+.road-phase::after { content: ""; position: absolute; left: 4px; top: calc(40px + .5em); width: 16px; height: 2px; background: #2e2e2e; }
+.road-phase.now::after { background: var(--fg); }
+.road-line > li.road-phase:first-child { padding-top: 0; }
+.road-line > li.road-phase:first-child::after { top: .5em; }
+.road-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-block: 24px; }
+.road-item::after {
+  content: ""; position: absolute; left: 4px; top: 34px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid #4a4a4a;
+}
+.road-item.now::after { background: var(--fg); border-color: var(--fg); }
+.road-item.next::after { border-color: var(--fg); }
+.road-num { padding-top: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.road-body h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+.road-body p { margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 44ch; }
+.road-body .ap-link { margin-top: 12px; font-size: 16px; }
+.road-item.later .road-body h2 { color: #bdbdbd; }
+.road-here { display: flex; align-items: center; gap: 16px; padding-block: 28px 12px; }
+.road-here .here-t1ck { margin-left: -18px; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.road-here span { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--fg); color: var(--bg); }
+.road > .road-end { width: 100%; margin-top: clamp(64px, 10vh, 120px); border-top: 1px solid #141414; padding-top: clamp(80px, 13vh, 150px); align-items: center; text-align: center; }
+.road > .road-end h2 { font-size: clamp(40px, 6.4vw, 84px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; max-width: 16ch; text-wrap: balance; }
+.road > .road-end .cta-row { justify-content: center; margin-top: 36px; }
+@media (max-width: 560px) {
+  .road-line > li { padding-left: 44px; }
+  .road-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .road-num { padding-top: 0; }
+  .road-item::after { top: 26px; }
+}
+
+/* Five tabs on small phones: the home tab keeps just the mark, the others tighten up. */
+@media (max-width: 519px) {
+  header { gap: 6px; }
+  header .brand { padding: 9px 11px 8px; }
+  header .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  header .brand svg { height: 12px; }
+  .nav { gap: 2px; }
+  .nav a { padding: 7px 7px 6px; font-size: 11.5px; }
+}
+@media (max-width: 375px) { .nav a { padding: 7px 5px 6px; font-size: 11px; } }
+@media (max-width: 340px) { header { gap: 4px; } header .brand { padding: 9px 8px 8px; } .nav a { padding: 7px 4px 6px; font-size: 10.5px; } }
+</style>
+
+<div class="page">
+  <header>
+    <a class="brand" href="#home" data-view="home" aria-label="Arcero home" aria-current="page">
+      <svg viewBox="0 0 1024 1280" aria-hidden="true">
+        <rect x="0" y="0" width="1024" height="803" fill="currentColor"></rect>
+        <rect x="0" y="1024" width="1024" height="256" fill="currentColor"></rect>
+      </svg>
+      <span>Arcero</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services" data-view="help">Services</a>
+      <a href="#roadmap" data-view="road">Roadmap</a>
+      <a href="#publications" data-view="pubs">Publications</a>
+      <a href="#book" data-view="book">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home" class="intro apple">
+    <section class="ap-hero hero-copy">
+      <div class="hero-text">
+      <h1>Engineering, <span class="ocean">organised.</span></h1>
+        <p class="lede">Tools for engineering projects and the people who run them.</p>
+        <div class="cta-row">
+          <a class="cta" href="#book" data-view="book">Book a consultation</a>
+          <a class="ap-link" href="#tools" data-view="home" data-target="tools">See the tools<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </div>
+      </div>
+      <figure class="t1ck" role="img" aria-label="A busy pixel office of T1CK mascots, each deciding what to do next: fetching documents from the pile and filing them, tripping and going back for dropped sheets, chatting when they meet, napping, reading, watching the whiteboard, typing, stamping and riding the lift.">
+        <canvas id="t1ck-scene" aria-hidden="true"></canvas>
+      </figure>
+    </section>
+
+    <section class="ap-statement">
+      <h2>Less admin.<br>More engineering.</h2>
+    <figure class="mock ap-mock" aria-label="Preview of the Arcero app: a project called Line 70 Upgrade with its datasheet, P&amp;ID, line list and model, each showing revision, status and due date.">
+      <div class="m-win" aria-hidden="true">
+        <div class="m-chrome"><span></span><span></span><span></span><em>app.arcero.co.uk</em></div>
+        <div class="m-top">
+          <span class="m-brand"><svg viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803" fill="currentColor"></rect><rect y="1024" width="1024" height="256" fill="currentColor"></rect></svg>Arcero</span>
+          <span class="m-crumb">Northfield Process <i>/</i> Line 70 Upgrade</span>
+          <span class="m-sync"><span class="m-live"></span>Synced</span>
+        </div>
+        <div class="m-body">
+          <div class="m-side">
+            <span class="m-h">Projects</span>
+            <span class="m-link on">Line 70 Upgrade</span>
+            <span class="m-link">Pump Station B</span>
+            <span class="m-link">Cooling Water Tie-in</span>
+            <span class="m-h">Tools</span>
+            <span class="m-link"><svg class="glyph mini gl-wf" viewBox="50 50 100 100" aria-hidden="true"><g class="g-mark"><rect class="m-part wf-sheet" style="--i:0" x="52" y="52" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:1" x="69" y="69" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:2" x="86" y="86" width="62" height="62" rx="4"/></g></svg>Workflow</span>
+            <span class="m-link"><svg class="glyph mini gl-mk" viewBox="50 50 100 100" aria-hidden="true"><g class="g-mark"><path class="m-part mk-mark" fill-rule="evenodd" d="M100.0 60.0 A16.4 16.4 0 0 1 125.7 69.4 A16.4 16.4 0 0 1 139.4 93.1 A16.4 16.4 0 0 1 134.6 120.0 A16.4 16.4 0 0 1 113.7 137.6 A16.4 16.4 0 0 1 86.3 137.6 A16.4 16.4 0 0 1 65.4 120.0 A16.4 16.4 0 0 1 60.6 93.1 A16.4 16.4 0 0 1 74.3 69.4 A16.4 16.4 0 0 1 100.0 60.0Z M100 79L121 117H79Z"/></g></svg>Markup</span>
+            <span class="m-link"><svg class="glyph mini gl-sc" viewBox="50 50 100 100" aria-hidden="true"><g class="g-mark"><path class="m-part sc-tag" fill-rule="evenodd" d="M52 68H124L150 100L124 132H52Z M134 100m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><rect class="sc-field" style="--i:0" x="60" y="93" width="12" height="14" rx="2"/><rect class="sc-field" style="--i:1" x="78" y="93" width="20" height="14" rx="2"/><rect class="sc-field" style="--i:2" x="104" y="93" width="12" height="14" rx="2"/></g></svg>Standards</span>
+          </div>
+          <div class="m-main">
+            <div class="m-head">
+              <div><span class="m-h">Project</span><b class="m-title">Line 70 Upgrade</b></div>
+              <div class="m-prog"><span>62% complete</span><i><b></b></i></div>
+            </div>
+            <div class="m-table">
+              <div class="m-row m-th"><span>File</span><span class="m-type">Type</span><span class="m-rev">Revision</span><span>Status</span><span class="m-due">Due</span></div>
+              <div class="m-row"><span class="m-file"><b>DS-104</b><i>Process datasheet</i></span><span class="m-type">Datasheet</span><span class="m-rev">Rev C</span><span class="m-status s-ok">Approved</span><span class="m-due">10 Nov</span></div>
+              <div class="m-row"><span class="m-file"><b>70-PID-0012</b><i>P&amp;ID, Line 70</i></span><span class="m-type">Drawing</span><span class="m-rev">Rev C</span><span class="m-status s-mk">In markup &middot; 3</span><span class="m-due">14 Nov</span></div>
+              <div class="m-row"><span class="m-file"><b>LL-001</b><i>Line list</i></span><span class="m-type">Spreadsheet</span><span class="m-rev">Rev A</span><span class="m-status s-todo">To do &middot; 12 lines</span><span class="m-due">15 Nov</span></div>
+              <div class="m-row"><span class="m-file"><b>70-GA-0003</b><i>Pump skid</i></span><span class="m-type">Model</span><span class="m-rev">Rev B</span><span class="m-status s-rev">Issued for review</span><span class="m-due">12 Nov</span></div>
+            </div>
+            <div class="m-foot"><span>1 of 4 ready to package</span><span class="m-btn">Package for client</span></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+    </section>
+
+    <div id="tools" class="ap-tools">
+    <section class="ap-tool">
+      <svg class="glyph big gl-wf" viewBox="0 0 200 200" role="img" aria-label="Project Workflow Master icon: three solid sheets stacked together"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><rect class="m-part wf-sheet" style="--i:0" x="52" y="52" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:1" x="69" y="69" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:2" x="86" y="86" width="62" height="62" rx="4"/></g></svg>
+      <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Project</span> Workflow Master</h2>
+      <p class="ap-sub">Every file. One master copy. One package for the client.</p>
+      <div class="ap-links">
+        <a class="ap-link" href="#workflow" data-view="wf">Learn more<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        <a class="ap-link" href="demos/arcero-project-workflow-master-demo.html" download>Download demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </div>
+    </section>
+
+    <section class="ap-tool">
+      <svg class="glyph big gl-mk" viewBox="0 0 200 200" role="img" aria-label="Markup icon: a solid revision cloud with a revision triangle cut out"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><path class="m-part mk-mark" fill-rule="evenodd" d="M100.0 60.0 A16.4 16.4 0 0 1 125.7 69.4 A16.4 16.4 0 0 1 139.4 93.1 A16.4 16.4 0 0 1 134.6 120.0 A16.4 16.4 0 0 1 113.7 137.6 A16.4 16.4 0 0 1 86.3 137.6 A16.4 16.4 0 0 1 65.4 120.0 A16.4 16.4 0 0 1 60.6 93.1 A16.4 16.4 0 0 1 74.3 69.4 A16.4 16.4 0 0 1 100.0 60.0Z M100 79L121 117H79Z"/></g></svg>
+      <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Markup</span></h2>
+      <p class="ap-sub">Clean markups for drawings and PDFs.</p>
+      <div class="ap-links">
+        <a class="ap-link" href="#markup" data-view="markup">Learn more<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        <a class="ap-link" href="demos/arcero-markup-demo.html" download>Download demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </div>
+    </section>
+
+    <section class="ap-tool">
+      <svg class="glyph big gl-sc" viewBox="0 0 200 200" role="img" aria-label="Auto Standard Creator icon: a tag cut into coded fields"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><path class="m-part sc-tag" fill-rule="evenodd" d="M52 68H124L150 100L124 132H52Z M134 100m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><rect class="sc-field" style="--i:0" x="60" y="93" width="12" height="14" rx="2"/><rect class="sc-field" style="--i:1" x="78" y="93" width="20" height="14" rx="2"/><rect class="sc-field" style="--i:2" x="104" y="93" width="12" height="14" rx="2"/></g></svg>
+      <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Auto</span> Standard Creator</h2>
+      <p class="ap-sub">Set the standard once. Every tag writes itself.</p>
+      <div class="ap-links">
+        <a class="ap-link" href="#standard" data-view="standard">Learn more<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        <a class="ap-link" href="demos/arcero-auto-standard-creator-demo.html" download>Download demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </div>
+    </section>
+    </div>
+
+    <p class="ap-for">For piping, process, mechanical, electrical and structural engineers, and the designers working alongside them.</p>
+
+    <section class="ap-close">
+      <div class="icon-row" aria-hidden="true"><svg class="glyph row gl-wf" viewBox="48 48 104 104" role="img" aria-label="Project Workflow Master icon: three solid sheets stacked together"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><rect class="m-part wf-sheet" style="--i:0" x="52" y="52" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:1" x="69" y="69" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:2" x="86" y="86" width="62" height="62" rx="4"/></g></svg><svg class="glyph row gl-mk" viewBox="48 48 104 104" role="img" aria-label="Markup icon: a solid revision cloud with a revision triangle cut out"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><path class="m-part mk-mark" fill-rule="evenodd" d="M100.0 60.0 A16.4 16.4 0 0 1 125.7 69.4 A16.4 16.4 0 0 1 139.4 93.1 A16.4 16.4 0 0 1 134.6 120.0 A16.4 16.4 0 0 1 113.7 137.6 A16.4 16.4 0 0 1 86.3 137.6 A16.4 16.4 0 0 1 65.4 120.0 A16.4 16.4 0 0 1 60.6 93.1 A16.4 16.4 0 0 1 74.3 69.4 A16.4 16.4 0 0 1 100.0 60.0Z M100 79L121 117H79Z"/></g></svg><svg class="glyph row gl-sc" viewBox="48 48 104 104" role="img" aria-label="Auto Standard Creator icon: a tag cut into coded fields"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><path class="m-part sc-tag" fill-rule="evenodd" d="M52 68H124L150 100L124 132H52Z M134 100m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><rect class="sc-field" style="--i:0" x="60" y="93" width="12" height="14" rx="2"/><rect class="sc-field" style="--i:1" x="78" y="93" width="20" height="14" rx="2"/><rect class="sc-field" style="--i:2" x="104" y="93" width="12" height="14" rx="2"/></g></svg></div>
+      <h2>Let&rsquo;s talk.</h2>
+      <p class="ap-sub">Thirty minutes. No pitch.</p>
+      <div class="cta-row"><a class="cta" href="#book" data-view="book">Book a consultation</a></div>
+    </section>
+  </main>
+
+  <main id="help" class="help" hidden>
+    <section class="help-hero">
+      <div class="help-copy">
+        <p class="label">Services</p>
+        <h1>Engineering projects get complicated. We help with all of it.</h1>
+        <p class="lede">A project starts with an idea and a few drawings. Then come datasheets, models, revisions, standards, sign-offs and everyone who needs to see them. That is just as true for a team delivering a plant upgrade as it is for one designer working on a personal build.</p>
+        <p class="lede">Arcero helps with the whole thing, from the first drawing to the package you hand over.</p>
+      </div>
+      <figure class="visual t1ck-sort"><canvas data-scene="sort" data-scale="4" role="img" aria-label="Two T1CKs at a desk. One throws sheets from a messy pile, the other catches each one and lobs it into a big crate marked For client."></canvas></figure>
+    </section>
+
+    <section class="ways" aria-labelledby="ways-label">
+      <p class="label" id="ways-label">Work the way you need to</p>
+      <ul class="way-list">
+        <li>
+          <h2>Pick a tool</h2>
+          <p>Use only what you need, whether that is project workflow, markup or naming standards.</p>
+        </li>
+        <li>
+          <h2>Use them together</h2>
+          <p>Run the whole project in one place, from the first drawing to handover.</p>
+        </li>
+        <li>
+          <h2>Request a workflow</h2>
+          <p>Tell us how you and your team work, and we will build a workflow around it.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="closing">
+      <h2>Bring your engineering projects to life.</h2>
+      <p class="lede">Easier to run, easier to follow, and within reach for you and your team.</p>
+      <div class="cta-row">
+        <a class="cta" href="#book" data-view="book">Book a consultation</a>
+        <a class="cta ghost" href="#tools" data-view="home" data-target="tools">See the tools</a>
+      </div>
+    </section>
+  </main>
+
+  <main id="book" class="book" hidden>
+    <section class="book-intro">
+      <p class="label">Get in touch</p>
+      <h1>Find out what Arcero could do for your project.</h1>
+      <p class="lede">A consultation takes 30 minutes. No commitment and no sales pitch.</p>
+    </section>
+
+    <ul class="facts">
+      <li>
+        <h2>30 minutes</h2>
+        <p>A short video call. We walk you through how Arcero would handle your drawings, documents and markups.</p>
+      </li>
+      <li>
+        <h2>About your project</h2>
+        <p>We ask how your team works today, which software you use and where things slow down.</p>
+      </li>
+      <li>
+        <h2>A straight answer</h2>
+        <p>We tell you which tools fit, what a custom workflow could look like, and what you can expect to save.</p>
+      </li>
+    </ul>
+
+    <figure class="quote">
+      <blockquote>&ldquo;You will be speaking with me directly, not a sales team. I work in engineering and built Arcero for the problems I see every day. I will tell you honestly whether it fits your project.&rdquo;</blockquote>
+      <figcaption><strong>Gabriel</strong><span>Founder, Arcero</span></figcaption>
+    </figure>
+
+    <section class="booking" aria-labelledby="form-label">
+      <p class="label" id="form-label">Book a consultation</p>
+      <h2 class="booking-title">Tell us about your project.</h2>
+      <p class="lede">Fill this in and we will come back to you within one working day to arrange a time.</p>
+
+      <form id="book-form" class="form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="b-name">Your name</label>
+            <input id="b-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+          </div>
+          <div class="field">
+            <label for="b-company">Company or project</label>
+            <input id="b-company" name="company" type="text" autocomplete="organization" placeholder="Northfield Process Ltd">
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-email">Email address</label>
+          <input id="b-email" name="email" type="email" autocomplete="email" placeholder="jane@northfield.co.uk" required>
+        </div>
+        <fieldset class="field">
+          <legend>Interested in <span class="opt">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="b-t1" name="tools" value="Project Workflow Master"><span>Project Workflow Master</span></label>
+            <label class="chip"><input type="checkbox" id="b-t2" name="tools" value="Markup"><span>Markup</span></label>
+            <label class="chip"><input type="checkbox" id="b-t3" name="tools" value="Auto Standard Creator"><span>Auto Standard Creator</span></label>
+            <label class="chip"><input type="checkbox" id="b-t4" name="tools" value="Custom workflow"><span>A custom workflow</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="b-about">Anything to add? <span class="opt">(optional)</span></label>
+          <textarea id="b-about" name="about" rows="4" placeholder="For example: a piping project with 40 P&amp;IDs, three reviewers and a client who wants weekly updates."></textarea>
+        </div>
+        <p class="form-error" id="b-error" role="alert" hidden></p>
+        <div class="submit-row">
+          <button class="cta submit" type="submit">Book a consultation</button>
+          <span class="fine">No commitment. No sales pitch.</span>
+        </div>
+        <p class="fine">We only use your details to reply to you. See our <a href="#privacy" data-view="privacy">privacy notice</a>.</p>
+      </form>
+
+      <div class="form-done" id="book-done" hidden>
+        <canvas class="done-t1ck" data-scene="done" data-scale="3" aria-hidden="true"></canvas>
+        <h2>Request ready.</h2>
+        <p>Online booking is not live yet, so this request has not been sent. When booking opens, this form will send your details to the Arcero team.</p>
+        <button class="cta ghost" type="button" id="book-again">Edit request</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="wf" class="tool-page" hidden>
+    <section class="tool-hero">
+      <svg class="glyph hero gl-wf" viewBox="0 0 200 200" role="img" aria-label="Project Workflow Master icon: three solid sheets stacked together"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><rect class="m-part wf-sheet" style="--i:0" x="52" y="52" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:1" x="69" y="69" width="62" height="62" rx="4"/><rect class="m-part wf-sheet" style="--i:2" x="86" y="86" width="62" height="62" rx="4"/></g></svg>
+      <div class="tool-hero-copy">
+        <p class="label">Tool</p>
+        <h1><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Project</span> Workflow Master</h1>
+        <p class="lede">Every project file in one place, from first draft to handover.</p>
+        <div class="cta-row hero-dl"><a class="cta dl-cta" href="demos/arcero-project-workflow-master-demo.html" download><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v6.5 M3.2 5.4 6 8.2l2.8-2.8 M2 10.5h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download demo</a></div>
+      </div>
+    </section>
+
+    <section class="diagram-block" aria-labelledby="wf-diagram-label">
+      <p class="label" id="wf-diagram-label">How a project moves</p>
+      <div class="diagram-scroll">
+        <div class="wf" id="wf-diagram" role="img" aria-label="A datasheet, a P&amp;ID drawing and a line list each move through schedule, revision, to do, issue and publish. When all three are published they are packaged into one project package for the client.">
+          <div class="wf-head">
+            <span>File</span><span>Schedule</span><span>Revision</span><span>To do</span><span>Issue</span><span>Publish &amp; save</span>
+          </div>
+
+          <div class="wf-lane" data-lane="0">
+            <div class="wf-file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z M14 2.5V7h4.5 M9 11.5h6 M9 14.5h6 M9 17.5h4"/></svg>
+              <div><strong>Process datasheet</strong><span>DS-104.docx</span><i class="wf-bar"><b></b></i></div>
+            </div>
+            <div class="wf-cell"><em>Due 12 Nov</em></div>
+            <div class="wf-cell"><em>Rev B &rarr; C</em></div>
+            <div class="wf-cell"><em>3 of 3 done</em></div>
+            <div class="wf-cell"><em>For review</em></div>
+            <div class="wf-cell"><em>Master copy</em></div>
+          </div>
+
+          <div class="wf-lane" data-lane="1">
+            <div class="wf-file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v15H3z M6 12h4 M14 12h4 M10 9.5l4 5 M10 14.5l4-5 M15 17.5h4"/></svg>
+              <div><strong>P&amp;ID drawing</strong><span>70-PID-0012</span><i class="wf-bar"><b></b></i></div>
+            </div>
+            <div class="wf-cell"><em>Due 14 Nov</em></div>
+            <div class="wf-cell"><em>Rev C</em></div>
+            <div class="wf-cell"><em>Client comments</em></div>
+            <div class="wf-cell"><em>For construction</em></div>
+            <div class="wf-cell"><em>Master copy</em></div>
+          </div>
+
+          <div class="wf-lane" data-lane="2">
+            <div class="wf-file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h17v17h-17z M3.5 9h17 M3.5 14.5h17 M9 3.5v17 M14.5 3.5v17"/></svg>
+              <div><strong>Line list</strong><span>LL-001.xlsx</span><i class="wf-bar"><b></b></i></div>
+            </div>
+            <div class="wf-cell"><em>Due 15 Nov</em></div>
+            <div class="wf-cell"><em>Rev A</em></div>
+            <div class="wf-cell"><em>Add 12 lines</em></div>
+            <div class="wf-cell"><em>For approval</em></div>
+            <div class="wf-cell"><em>Master copy</em></div>
+          </div>
+
+          <div class="wf-package">
+            <div class="wf-pack-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5V19.5h19V8.5h-9.5l-2-2.5h-7.5z"/></svg>
+            </div>
+            <div class="wf-pack-body">
+              <strong>Project package</strong>
+              <ul>
+                <li>DS-104 datasheet</li>
+                <li>70-PID-0012 drawing</li>
+                <li>LL-001 line list</li>
+              </ul>
+            </div>
+            <span class="wf-status"><span class="wf-status-wait">In progress</span><span class="wf-status-done">Complete &middot; ready to send</span></span>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Each file follows the same steps, then it is all packaged for the client.</p>
+    </section>
+
+    <section class="ways">
+      <p class="label">Who it helps</p>
+      <ul class="way-list">
+        <li><h2>Engineers</h2><p>Always the right version.</p></li>
+        <li><h2>Managers</h2><p>Progress at a glance.</p></li>
+        <li><h2>Clients</h2><p>One package at the end.</p></li>
+      </ul>
+    </section>
+
+    <section class="page-end">
+      <h2>Want to see it on your project?</h2>
+      <div class="cta-row">
+        <a class="cta" href="#home" data-view="home">Back to home</a>
+        <a class="cta ghost" href="#book" data-view="book">Book a consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <main id="markup" class="tool-page" hidden>
+    <section class="tool-hero">
+      <svg class="glyph hero gl-mk" viewBox="0 0 200 200" role="img" aria-label="Markup icon: a solid revision cloud with a revision triangle cut out"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><path class="m-part mk-mark" fill-rule="evenodd" d="M100.0 60.0 A16.4 16.4 0 0 1 125.7 69.4 A16.4 16.4 0 0 1 139.4 93.1 A16.4 16.4 0 0 1 134.6 120.0 A16.4 16.4 0 0 1 113.7 137.6 A16.4 16.4 0 0 1 86.3 137.6 A16.4 16.4 0 0 1 65.4 120.0 A16.4 16.4 0 0 1 60.6 93.1 A16.4 16.4 0 0 1 74.3 69.4 A16.4 16.4 0 0 1 100.0 60.0Z M100 79L121 117H79Z"/></g></svg>
+      <div class="tool-hero-copy">
+        <p class="label">Tool</p>
+        <h1><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Markup</span></h1>
+        <p class="lede">Fast, clean markups for drawings and PDFs.</p>
+        <div class="cta-row hero-dl"><a class="cta dl-cta" href="demos/arcero-markup-demo.html" download><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v6.5 M3.2 5.4 6 8.2l2.8-2.8 M2 10.5h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download demo</a></div>
+      </div>
+    </section>
+
+    <section class="diagram-block" aria-labelledby="mk-label">
+      <p class="label" id="mk-label">A markup in Arcero</p>
+      <div class="diagram-scroll">
+        <svg class="mk" viewBox="0 0 720 420" role="img" aria-label="A P&amp;ID open in Arcero Markup. A revision cloud is drawn around a valve, a comment is pinned with its details, a note is circled at the pump, and revision C is saved.">
+          <rect x="0.5" y="0.5" width="719" height="419" rx="14" class="mk-frame"/>
+          <!-- top bar -->
+          <rect x="62" y="12" width="7" height="9" class="mk-ink-fill"/><rect x="62" y="23" width="7" height="3" class="mk-ink-fill"/>
+          <text x="80" y="26" class="mk-file">70-PID-0012.pdf</text>
+          <g class="mk-rev">
+            <rect x="196" y="12" width="44" height="20" rx="10" class="mk-pill"/>
+            <text x="218" y="26" class="mk-pilltext mk-revb">Rev B</text>
+            <text x="218" y="26" class="mk-pilltext mk-revc">Rev C</text>
+          </g>
+          <g class="mk-btn mk-import"><rect x="560" y="10" width="70" height="24" rx="12"/><text x="595" y="26">Import</text></g>
+          <g class="mk-btn mk-export"><rect x="638" y="10" width="70" height="24" rx="12"/><text x="673" y="26">Export</text></g>
+          <!-- toolbar -->
+          <g class="mk-tools">
+            <rect class="mk-tool t-pen" x="10" y="60" width="34" height="34" rx="8"/>
+            <path class="mk-ticon" d="M20 85l3-8 9-9 4 4-9 9z"/>
+            <rect class="mk-tool t-cloud" x="10" y="102" width="34" height="34" rx="8"/>
+            <path class="mk-ticon" d="M18 124a4 4 0 0 1 2-7 5 5 0 0 1 9-2 4 4 0 0 1 6 4 3.5 3.5 0 0 1-1 7h-15a3 3 0 0 1-1-2z"/>
+            <rect class="mk-tool t-arrow" x="10" y="144" width="34" height="34" rx="8"/>
+            <path class="mk-ticon" d="M19 169l15-15 M26 154h8v8"/>
+            <rect class="mk-tool t-text" x="10" y="186" width="34" height="34" rx="8"/>
+            <path class="mk-ticon" d="M19 196h16 M27 196v16"/>
+            <rect class="mk-tool t-comment" x="10" y="228" width="34" height="34" rx="8"/>
+            <path class="mk-ticon" d="M18 237h18v12h-10l-5 4v-4h-3z"/>
+          </g>
+          <!-- drawing sheet -->
+          <rect x="62" y="44" width="646" height="364" rx="4" class="mk-paper"/>
+          <g class="mk-dwg">
+            <rect x="104" y="140" width="64" height="128" rx="28"/>
+            <text x="136" y="208" class="mk-lbl" text-anchor="middle">T-101</text>
+            <path d="M168 190H325 M355 190H566"/>
+            <path d="M240 186l8 4-8 4" class="mk-dwg-fill"/>
+            <path d="M325 180l15 10-15 10z M355 180l-15 10 15 10z"/>
+            <text x="340" y="240" class="mk-lbl" text-anchor="middle">V-102</text>
+            <circle cx="588" cy="190" r="22"/>
+            <path d="M574 176l28 14-28 14"/>
+            <text x="618" y="222" class="mk-lbl">P-201</text>
+            <path d="M610 190H640V330H136V268"/>
+            <path d="M436 322l15 8-15 8z M466 322l-15 8 15 8z"/>
+            <circle cx="430" cy="112" r="16"/>
+            <text x="430" y="116" class="mk-lbl" text-anchor="middle">FT</text>
+            <path d="M430 128V190" stroke-dasharray="4 4"/>
+            <text x="186" y="180" class="mk-sm">70-3"-HL-20-035-F23-E</text>
+            <rect x="560" y="346" width="138" height="52"/>
+            <path d="M560 364H698 M630 364V398"/>
+            <text x="568" y="359" class="mk-sm">ARCERO</text>
+            <text x="568" y="384" class="mk-sm">70-PID-0012</text>
+            <text x="638" y="384" class="mk-sm">REV B</text>
+          </g>
+          <!-- markups -->
+          <path class="mk-cloud" pathLength="1" d="M306 164 A8.1 8.1 0 0 1 319.6 164.0 A8.1 8.1 0 0 1 333.2 164.0 A8.1 8.1 0 0 1 346.8 164.0 A8.1 8.1 0 0 1 360.4 164.0 A8.1 8.1 0 0 1 374.0 164.0 A8.1 8.1 0 0 1 374.0 177.0 A8.1 8.1 0 0 1 374.0 190.0 A8.1 8.1 0 0 1 374.0 203.0 A8.1 8.1 0 0 1 374.0 216.0 A8.1 8.1 0 0 1 360.4 216.0 A8.1 8.1 0 0 1 346.8 216.0 A8.1 8.1 0 0 1 333.2 216.0 A8.1 8.1 0 0 1 319.6 216.0 A8.1 8.1 0 0 1 306.0 216.0 A8.1 8.1 0 0 1 306.0 203.0 A8.1 8.1 0 0 1 306.0 190.0 A8.1 8.1 0 0 1 306.0 177.0 A8.1 8.1 0 0 1 306.0 164.0 Z"/>
+          <g class="mk-pin"><circle cx="378" cy="160" r="11"/><text x="378" y="164" text-anchor="middle">1</text></g>
+          <g class="mk-card">
+            <rect x="392" y="230" width="196" height="92" rx="10"/>
+            <text x="406" y="251" class="mk-meta">J. Smith &#183; 21 Oct &#183; Rev C</text>
+            <text x="406" y="272" class="mk-cmt">Change V-102 to 3" gate valve</text>
+            <text x="406" y="290" class="mk-meta">Line 70-3"-HL-20-035</text>
+            <rect x="406" y="298" width="72" height="16" rx="8" class="mk-chip"/>
+            <text x="442" y="310" class="mk-chiptext" text-anchor="middle">High priority</text>
+          </g>
+          <path class="mk-pen" pathLength="1" d="M560 160c18-14 52-12 58 10s-8 50-34 50-44-18-40-40c2-12 10-18 22-22"/>
+          <text x="626" y="152" class="mk-pentext">CHECK SIZE</text>
+          <g class="mk-toast">
+            <rect x="74" y="356" width="214" height="40" rx="10"/>
+            <path d="M90 376l5 5 9-10" class="mk-toast-tick"/>
+            <text x="114" y="381">Rev C saved &#183; 3 markups</text>
+          </g>
+        </svg>
+      </div>
+      <p class="caption">Cloud it, comment it, save the revision.</p>
+    </section>
+
+    <section class="ways">
+      <p class="label">Features</p>
+      <ul class="way-list feat">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l2-6 10-10 4 4-10 10z M14 6l4 4"/></svg><h2>Drawing tools</h2><p>Pen, arrows, shapes, text.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17a4 4 0 0 1 .5-8 6 6 0 0 1 11.5 1.5 3.5 3.5 0 0 1-.5 6.5z"/></svg><h2>Easy clouding</h2><p>Drag to cloud any area.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z M8 9.5h8 M8 12.5h5"/></svg><h2>Detailed comments</h2><p>Author, date, revision, priority.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 20h16"/></svg><h2>PDF in and out</h2><p>Import, mark up, export.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2 M4 12a8 8 0 1 0 2.5-5.8 M4 4v4h4"/></svg><h2>Revisions saved</h2><p>The full history, always kept.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><h2>Share by link</h2><p>Send it and they can see it.</p></li>
+      </ul>
+    </section>
+
+    <section class="page-end">
+      <h2>Want to see it on your drawings?</h2>
+      <div class="cta-row">
+        <a class="cta" href="#home" data-view="home">Back to home</a>
+        <a class="cta ghost" href="#book" data-view="book">Book a consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <main id="standard" class="tool-page" hidden>
+    <section class="tool-hero">
+      <svg class="glyph hero gl-sc" viewBox="0 0 200 200" role="img" aria-label="Auto Standard Creator icon: a tag cut into coded fields"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><path class="m-part sc-tag" fill-rule="evenodd" d="M52 68H124L150 100L124 132H52Z M134 100m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><rect class="sc-field" style="--i:0" x="60" y="93" width="12" height="14" rx="2"/><rect class="sc-field" style="--i:1" x="78" y="93" width="20" height="14" rx="2"/><rect class="sc-field" style="--i:2" x="104" y="93" width="12" height="14" rx="2"/></g></svg>
+      <div class="tool-hero-copy">
+        <p class="label">Tool</p>
+        <h1><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Auto</span> Standard Creator</h1>
+        <p class="lede">Set your naming standard once. Every tag writes itself.</p>
+        <div class="cta-row hero-dl"><a class="cta dl-cta" href="demos/arcero-auto-standard-creator-demo.html" download><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v6.5 M3.2 5.4 6 8.2l2.8-2.8 M2 10.5h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download demo</a></div>
+      </div>
+    </section>
+
+    <section class="diagram-block" aria-labelledby="sc-label">
+      <p class="label" id="sc-label">Building a line number</p>
+      <div class="diagram-scroll">
+        <div class="sc" id="sc-diagram" role="img" aria-label="A line number is built from fields in the project standard: area 70, size 3 inch, service HL, unit 20, sequence 035, class F23 and insulation E. Arcero then generates tags for each new line, all in the same format.">
+          <div class="sc-tag">
+            <span class="sc-seg" data-i="0"><b>70</b><small>Area</small></span><span class="sc-dash">-</span>
+            <span class="sc-seg" data-i="1"><b>3"</b><small>Size</small></span><span class="sc-dash">-</span>
+            <span class="sc-seg" data-i="2"><b>HL</b><small>Service</small></span><span class="sc-dash">-</span>
+            <span class="sc-seg" data-i="3"><b>20</b><small>Unit</small></span><span class="sc-dash">-</span>
+            <span class="sc-seg" data-i="4"><b>035</b><small>Sequence</small></span><span class="sc-dash">-</span>
+            <span class="sc-seg" data-i="5"><b>F23</b><small>Class</small></span><span class="sc-dash">-</span>
+            <span class="sc-seg" data-i="6"><b>E</b><small>Insulation</small></span>
+          </div>
+          <div class="sc-table">
+            <div class="sc-thead"><span>Item</span><span>Tag</span><span>Status</span></div>
+            <div class="sc-row" data-r="0"><span>Line, 3"</span><span class="sc-code">70-3"-HL-20-035-F23-E</span><span class="sc-ok">Generated</span></div>
+            <div class="sc-row" data-r="1"><span>Line, 2"</span><span class="sc-code">70-2"-HL-20-036-F23-E</span><span class="sc-ok">Generated</span></div>
+            <div class="sc-row" data-r="2"><span>Line, 4"</span><span class="sc-code">70-4"-CW-20-037-F11-N</span><span class="sc-ok">Generated</span></div>
+            <div class="sc-row" data-r="3"><span>Line, 1"</span><span class="sc-code">70-1"-IA-20-038-F05-N</span><span class="sc-ok">Generated</span></div>
+          </div>
+          <p class="sc-badge">4 tags &middot; all follow the project standard</p>
+        </div>
+      </div>
+      <p class="caption">An example standard. You choose the fields.</p>
+    </section>
+
+    <section class="ways">
+      <p class="label">How it works</p>
+      <ul class="way-list">
+        <li><h2>Set the fields</h2><p>Area, size, service and so on.</p></li>
+        <li><h2>Design as normal</h2><p>Add pipes, items and parts.</p></li>
+        <li><h2>Tags are done</h2><p>Numbered, checked and consistent.</p></li>
+      </ul>
+    </section>
+
+    <section class="page-end">
+      <h2>Want to set up your standard?</h2>
+      <div class="cta-row">
+        <a class="cta" href="#home" data-view="home">Back to home</a>
+        <a class="cta ghost" href="#book" data-view="book">Book a consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <main id="privacy" class="legal" hidden>
+    <section class="legal-head">
+      <p class="label">Privacy</p>
+      <h1>Privacy notice</h1>
+      <p class="lede">Last updated 22 October 2026</p>
+    </section>
+    <dl class="legal-list">
+      <div><dt>Who we are</dt><dd>Arcero. Contact us at <span class="foot-email">Gabriel@Arcero.co.uk</span>.</dd></div>
+      <div><dt>What we collect</dt><dd>If you book a consultation: your name, email, company or project, the tools you pick and anything you add.</dd></div>
+      <div><dt>Why</dt><dd>To reply to you and arrange the consultation. We rely on our legitimate interest in answering your request.</dd></div>
+      <div><dt>Who sees it</dt><dd>Only the Arcero team and the service that delivers the form. We never sell your details.</dd></div>
+      <div><dt>How long we keep it</dt><dd>Up to 12 months after we last speak, unless you become a customer.</dd></div>
+      <div><dt>Your rights</dt><dd>You can ask to see, correct or delete your details, or object to how we use them. Email us and we will reply within one month.</dd></div>
+      <div><dt>Cookies</dt><dd>This site does not use tracking or advertising cookies. Fonts load from Google Fonts, which receives your IP address.</dd></div>
+      <div><dt>Complaints</dt><dd>You can complain to the Information Commissioner&rsquo;s Office at ico.org.uk.</dd></div>
+    </dl>
+    <section class="cta-row">
+      <a class="cta" href="#home" data-view="home">Back to home</a>
+    </section>
+  </main>
+
+  <main id="road" class="road" hidden>
+    <section class="road-hero">
+      <p class="label">Roadmap</p>
+      <h1>Where Arcero is going.</h1>
+      <p class="lede">Three tools since we started. Three more on the way.</p>
+    </section>
+    <ol class="road-line">
+      <li class="road-phase now"><span>Since we started</span></li>
+      <li class="road-item now">
+        <span class="road-num">01</span>
+        <div class="road-body">
+          <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Project</span> Workflow Master</h2>
+          <p>Every file. One master copy. One package for the client.</p>
+          <a class="ap-link" href="#workflow" data-view="wf">Learn more <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="road-item now">
+        <span class="road-num">02</span>
+        <div class="road-body">
+          <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Markup</span></h2>
+          <p>Clean markups for P&amp;IDs, MSDs and PDFs.</p>
+          <a class="ap-link" href="#markup" data-view="markup">Learn more <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="road-item now">
+        <span class="road-num">03</span>
+        <div class="road-body">
+          <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Auto</span> Standard Creator</h2>
+          <p>Set the standard once. Every tag writes itself.</p>
+          <a class="ap-link" href="#standard" data-view="standard">Learn more <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="road-here" aria-label="We are here">
+        <canvas class="here-t1ck" data-scene="done" data-scale="2" aria-hidden="true"></canvas>
+        <span>We are here</span>
+      </li>
+      <li class="road-phase"><span>Next</span></li>
+      <li class="road-item next">
+        <span class="road-num">04</span>
+        <div class="road-body">
+          <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Template</span> Designer</h2>
+          <p>Design title blocks, drawing sheets and document templates once. Use them on every project.</p>
+        </div>
+      </li>
+      <li class="road-phase"><span>Later</span></li>
+      <li class="road-item later">
+        <span class="road-num">05</span>
+        <div class="road-body">
+          <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>2D</span> CAD</h2>
+          <p>A real 2D CAD tool. Simple, and easy to use from the first drawing.</p>
+        </div>
+      </li>
+      <li class="road-phase"><span>Future</span></li>
+      <li class="road-item later">
+        <span class="road-num">06</span>
+        <div class="road-body">
+          <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>3D</span> CAD</h2>
+          <p>Taking 2D CAD into 3D, just as simple and easy to use.</p>
+        </div>
+      </li>
+    </ol>
+    <section class="page-end road-end">
+      <h2>Want to shape what comes next?</h2>
+      <div class="cta-row"><a class="cta" href="#book" data-view="book">Book a consultation</a></div>
+    </section>
+  </main>
+
+  <main id="pubs" class="pubs" hidden>
+    <section class="pubs-head">
+      <h1>Publications</h1>
+      <div class="pub-filters" role="group" aria-label="Filter by topic" hidden>
+        <button type="button" class="pub-filter" data-cat="All" aria-pressed="true">All</button>
+        <button type="button" class="pub-filter" data-cat="Company" aria-pressed="false">Company</button>
+        <button type="button" class="pub-filter" data-cat="Engineering" aria-pressed="false">Engineering</button>
+        <button type="button" class="pub-filter" data-cat="Product" aria-pressed="false">Product</button>
+      </div>
+    </section>
+    <div class="pub-grid" id="pub-grid"></div>
+    <p class="pub-empty" id="pub-empty" hidden>Nothing here yet. New posts are on the way.</p>
+  </main>
+
+  <main id="post" class="post" hidden>
+    <article class="post-article">
+      <header class="post-head">
+        <p class="post-meta"><span id="post-date"></span><a class="post-cat" id="post-cat" href="#publications" data-view="pubs"></a></p>
+        <h1 id="post-title"></h1>
+        <p class="post-sub" id="post-sub"></p>
+        <div class="post-share">
+          <button type="button" class="share-btn" id="post-copy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.9.9 M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8a3 3 0 0 0 4.2 4.2l.9-.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span>Copy link</span></button>
+        </div>
+      </header>
+      <div class="cover post-cover" id="post-cover" aria-hidden="true"></div>
+      <div class="post-body" id="post-body"></div>
+      <footer class="post-end">
+        <div class="cta-row">
+          <a class="cta" href="#book" data-view="book">Book a consultation</a>
+          <a class="cta ghost" href="#publications" data-view="pubs">Back to publications</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <main id="lost" class="lost" hidden>
+    <canvas class="lost-t1ck" data-scene="lost" data-scale="3" role="img" aria-label="T1CK, lost, reading a map"></canvas>
+    <p class="label">404</p>
+    <h1>This page wandered off.</h1>
+    <p class="lede">T1CK is looking for it.</p>
+    <div class="cta-row"><a class="cta" href="#home" data-view="home">Back to home</a></div>
+  </main>
+
+  <div class="foot-walk" aria-hidden="true"><canvas data-scene="walk"></canvas></div>
+  <footer class="site-foot">
+    <span>&copy; 2026 Arcero</span>
+    <nav class="foot-links" aria-label="Footer">
+      <span class="foot-email" title="Email">Gabriel@Arcero.co.uk</span>
+      <a href="[LinkedIn URL]" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#privacy" data-view="privacy">Privacy</a>
+    </nav>
+  </footer>
+</div>
+
+
+<script>
+(function () {
+  var views = {};
+  ['home', 'help', 'book', 'wf', 'markup', 'standard', 'privacy', 'pubs', 'post', 'lost', 'road'].forEach(function (k) { views[k] = document.getElementById(k); });
+  var toolViews = { wf: 1, markup: 1, standard: 1 };
+
+  // Split the homepage headline into words for the first-load intro, then retire the intro.
+  var h1 = document.querySelector('#home h1'), wi = 0;
+  Array.prototype.slice.call(h1.childNodes).forEach(function (n) {
+    if (n.nodeType === 3) {
+      var frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'); w.className = 'word'; w.style.setProperty('--i', wi++); w.textContent = part;
+        frag.appendChild(w);
+      });
+      h1.replaceChild(frag, n);
+    } else if (n.nodeType === 1) { n.classList.add('word'); n.style.setProperty('--i', wi++); }
+  });
+  setTimeout(function () { document.getElementById('home').classList.remove('intro'); }, 4200);
+  // Switching tabs works like a folder: the open sheet slides back up behind the rule,
+  // then the next sheet slides down out from under it. Only transform and opacity move.
+  var current = 'home', swapT = null, booted = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var footBits = [document.querySelector('.foot-walk'), document.querySelector('.site-foot')];
+  function replay(node, cls) { if (!node) return; node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+  document.addEventListener('animationend', function (e) {
+    var c = e.target.classList;
+    if (c.contains('sheet-in') || c.contains('foot-in') || c.contains('tab-pop')) { c.remove('sheet-in'); c.remove('foot-in'); c.remove('tab-pop'); }
+  });
+  function swap(name, target, animate) {
+    Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; views[k].classList.remove('sheet-out'); if (k !== name) views[k].classList.remove('sheet-in'); });
+    var v = views[name];
+    if (animate) { replay(v, 'sheet-in'); footBits.forEach(function (f) { replay(f, 'foot-in'); }); }
+    document.dispatchEvent(new Event('arcero:view'));
+    var el = target && document.getElementById(target);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function show(name, target) {
+    if (!views[name]) name = 'home';
+    var animate = booted && !reduce;
+    document.querySelectorAll('.nav a, header .brand').forEach(function (a) {
+      var on = a.getAttribute('data-view') === (toolViews[name] ? 'home' : name === 'post' ? 'pubs' : name);
+      var was = a.hasAttribute('aria-current');
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (on && !was && animate) replay(a, 'tab-pop');
+    });
+    document.documentElement.classList.toggle('reading', name === 'post');
+    // Same page (for example "See the tools" on the homepage): just scroll.
+    if (name === current && name !== 'post' && !views[name].hidden && !swapT) {
+      var el = target && document.getElementById(target);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo(0, 0);
+      return;
+    }
+    var old = views[current];
+    current = name;
+    if (swapT) { clearTimeout(swapT); swapT = null; swap(name, target, animate); return; }
+    if (!animate || !old || old.hidden) { swap(name, target, animate); return; }
+    old.classList.add('sheet-out');
+    swapT = setTimeout(function () { swapT = null; swap(name, target, true); }, 170);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-view]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.hasAttribute('data-post')) openPost(a.getAttribute('data-post'));
+    show(a.getAttribute('data-view'), a.getAttribute('data-target'));
+  });
+
+  // Publications. To add a post, add an entry at the top of POSTS.
+  // category: Company, Engineering or Product. cover: ember, tide, bloom or dusk. body: paragraphs; start one with "## " for a heading.
+  var POSTS = [
+    {
+      id: 'arcero-direction',
+      title: 'Arcero Direction',
+      subtitle: 'Good tools need a clear identity. Here is ours, and the small character who carries it.',
+      date: 'December 2, 2026',
+      category: 'Company',
+      cover: 'dusk',
+      body: [
+        'Before building more features, we stopped to decide what Arcero should feel like. A company needs a direction as much as a product, and the two shape each other.',
+        '## Why direction matters',
+        'Engineering software is often grey, crowded and hard to trust at a glance. We wanted the opposite: calm, clear and organised, so the look of Arcero says the same thing the tools do.',
+        'A settled identity also keeps us consistent. Every page, tool and document follows the same rules, from the block logo to the black and white pages.',
+        '> The way a company looks should match the way its tools work. Arcero should feel organised before you open a single file.',
+        '## Meet T1CK',
+        'T1CK is the Arcero mascot, a small 1-bit character who gets on with the work. You will find T1CK filing drawings on our homepage, sorting paperwork on the Services page and asleep at the bottom of every page.',
+        'T1CK is a reminder of who we build for. Projects are busy and a little chaotic, but the work still gets done, and the right tools should make that easier.',
+        '## Identity and products, together',
+        '- **The block logo** is simple and solid, like the master copy every project needs.',
+        '- **T1CK** gives Arcero a friendly face, so the tools feel approachable rather than heavy.',
+        '- **Our products** share the same identity, so Project Workflow Master, Markup and Auto Standard Creator feel like one family.',
+        'This is the direction we will build on. More to share soon, as the tools take shape.'
+      ]
+    },
+    {
+      id: 'why-we-started-arcero',
+      title: 'Why we started Arcero',
+      subtitle: 'Engineering work is hard enough. The tools around it should not make it harder.',
+      date: 'October 22, 2026',
+      category: 'Company',
+      cover: 'tide',
+      body: [
+        'Every engineering project starts simply, then grows. Datasheets, models, drawings, revisions and markups pile up, and everyone needs the right version at the right time.',
+        '## The problem',
+        'Files sit in different places, so nobody is sure which copy is current. Markups are messy in general PDF editors. Naming standards are typed by hand.',
+        '> Most engineering time is not lost to hard problems. It is lost to finding the right file and fixing what was typed by hand.',
+        '## How Arcero helps',
+        '- **Project Workflow Master** keeps every file in one place, from first draft to handover.',
+        '- **Markup** makes clean, simple markups on drawings and PDFs.',
+        '- **Auto Standard Creator** writes every tag to your standard automatically.',
+        'Use one tool, all three, or ask us for a workflow built around your team. We will share progress here as the tools take shape.'
+      ]
+    }
+  ];
+  var grid = document.getElementById('pub-grid'), empty = document.getElementById('pub-empty');
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function renderPubs(cat) {
+    grid.textContent = '';
+    var list = POSTS.filter(function (p) { return cat === 'All' || p.category === cat; });
+    empty.hidden = true;
+    list.forEach(function (p, i) {
+      var a = el('a', 'pub-card' + (i === 0 ? ' featured' : ''));
+      a.href = '#' + p.id; a.setAttribute('data-view', 'post'); a.setAttribute('data-post', p.id);
+      a.appendChild(el('div', 'cover ' + p.cover)).setAttribute('aria-hidden', 'true');
+      var t = el('div', 'pub-text');
+      t.appendChild(el('p', 'pub-meta', p.category + ' \u00b7 ' + p.date));
+      t.appendChild(el('h2', null, p.title));
+      a.appendChild(t);
+      grid.appendChild(a);
+    });
+  }
+  function rich(node, text) {
+    text.split(/(\*\*[^*]+\*\*)/).forEach(function (part) {
+      if (/^\*\*[^*]+\*\*$/.test(part)) node.appendChild(el('b', null, part.slice(2, -2)));
+      else if (part) node.appendChild(document.createTextNode(part));
+    });
+    return node;
+  }
+  function openPost(id) {
+    var p = POSTS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    document.getElementById('post-date').textContent = p.date;
+    document.getElementById('post-cat').textContent = p.category;
+    document.getElementById('post-title').textContent = p.title;
+    document.getElementById('post-sub').textContent = p.subtitle || '';
+    document.getElementById('post-cover').className = 'cover post-cover ' + p.cover;
+    var body = document.getElementById('post-body'); body.textContent = '';
+    var list = null;
+    p.body.forEach(function (para) {
+      if (para.indexOf('- ') === 0) {
+        if (!list) { list = el('ul'); body.appendChild(list); }
+        list.appendChild(rich(el('li'), para.slice(2)));
+        return;
+      }
+      list = null;
+      if (para.indexOf('## ') === 0) body.appendChild(el('h2', null, para.slice(3)));
+      else if (para.indexOf('> ') === 0) body.appendChild(el('blockquote', null, para.slice(2)));
+      else body.appendChild(rich(el('p'), para));
+    });
+    currentPost = p.id;
+  }
+  var currentPost = null;
+  document.getElementById('post-copy').addEventListener('click', function () {
+    var btn = this, label = btn.querySelector('span');
+    var url = location.href.split('#')[0] + '#' + currentPost;
+    function done(msg) { label.textContent = msg; setTimeout(function () { label.textContent = 'Copy link'; }, 1800); }
+    try {
+      navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done('Copy failed'); });
+    } catch (e) { done('Copy failed'); }
+  });
+
+  document.querySelectorAll('.pub-filter').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.pub-filter').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderPubs(b.getAttribute('data-cat'));
+    });
+  });
+  renderPubs('All');
+  var hashes = { '#services': 'help', '#roadmap': 'road', '#publications': 'pubs', '#privacy': 'privacy', '#help': 'help', '#book': 'book', '#workflow': 'wf', '#markup': 'markup', '#standard': 'standard' };
+  function route() {
+    var h = location.hash;
+    if (hashes[h]) show(hashes[h]);
+    else if (h && POSTS.some(function (x) { return '#' + x.id === h; })) { openPost(h.slice(1)); show('post'); }
+    else if (h === '#tools') show('home', 'tools');
+    else if (h && h !== '#' && h !== '#home' && h !== '#top') show('lost');
+  }
+  route();
+  booted = true;
+  window.addEventListener('hashchange', route);
+
+  var form = document.getElementById('book-form'), done = document.getElementById('book-done'), err = document.getElementById('b-error');
+    form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('b-name'), email = document.getElementById('b-email');
+    var problems = [];
+    [name, email].forEach(function (f) { f.removeAttribute('aria-invalid'); });
+    if (!name.value.trim()) { problems.push('your name'); name.setAttribute('aria-invalid', 'true'); }
+    if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) { problems.push('a valid email address'); email.setAttribute('aria-invalid', 'true'); }
+    if (problems.length) {
+      err.textContent = 'Please add ' + problems.join(' and ') + '.';
+      err.hidden = false;
+      (name.getAttribute('aria-invalid') ? name : email).focus();
+      return;
+    }
+    err.hidden = true;
+    form.hidden = true; done.hidden = false;
+  });
+  document.getElementById('book-again').addEventListener('click', function () {
+    done.hidden = true; form.hidden = false;
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Workflow: each file steps through the stages, one lane behind the other, then everything is packaged.
+  var wf = document.getElementById('wf-diagram');
+  var lanes = wf.querySelectorAll('.wf-lane'), pack = wf.querySelector('.wf-package'), items = pack.querySelectorAll('li');
+  function wfRender(t) {
+    Array.prototype.forEach.call(lanes, function (lane, i) {
+      var at = t - 1 - i;
+      var cells = lane.querySelectorAll('.wf-cell');
+      Array.prototype.forEach.call(cells, function (c, j) {
+        c.classList.toggle('done', at > j);
+        c.classList.toggle('active', at === j);
+      });
+      lane.querySelector('.wf-bar b').style.width = Math.max(0, Math.min(5, at)) / 5 * 100 + '%';
+    });
+    Array.prototype.forEach.call(items, function (li, i) { li.classList.toggle('in', t >= 9 + i); });
+    pack.classList.toggle('complete', t >= 12);
+  }
+
+  // Standard creator: fields fill in one at a time, then tags are generated row by row.
+  var sc = document.getElementById('sc-diagram');
+  var segs = sc.querySelectorAll('.sc-seg'), rows = sc.querySelectorAll('.sc-row'), badge = sc.querySelector('.sc-badge');
+  function scRender(t) {
+    Array.prototype.forEach.call(segs, function (s, i) { s.classList.toggle('in', t > i); s.classList.toggle('now', t === i + 1); });
+    Array.prototype.forEach.call(rows, function (r, i) { r.classList.toggle('in', t > 8 + i); r.classList.toggle('now', t === 9 + i); });
+    badge.classList.toggle('in', t >= 13);
+  }
+
+  if (still) { wfRender(13); scRender(14); return; }
+  var wt = 0, st = 0;
+  setInterval(function () {
+    if (!document.getElementById('wf').hidden) { wfRender(wt); wt = (wt + 1) % 17; }
+    if (!document.getElementById('standard').hidden) { scRender(st); st = (st + 1) % 18; }
+  }, 850);
+  document.addEventListener('arcero:view', function () { wt = 0; st = 0; wfRender(0); scRender(0); });
+})();
+</script>
+<script>
+(function () {
+  // T1CK HQ: a little simulation, not a loop. Each T1CK decides what to do next on its own:
+  // fetch work from the pile, file it, wander, chat with whoever it bumps into, nap, sit and
+  // read, watch the whiteboard. Runners can trip. Everyone hops when a batch is filed.
+  // Ticks at 8 frames a second so it moves like an old 1-bit game.
+  var cv = document.getElementById('t1ck-scene');
+  if (!cv) return;
+  var W = 288, H = 216, FPS = 8, OX = 48, CW = W + OX;
+  cv.width = CW; cv.height = H;
+  var g = cv.getContext('2d');
+  g.imageSmoothingEnabled = false;
+
+  // ---------- Sprites ----------
+  var BODY = [
+    '..XX.....XX...', '..XX.....XX...', 'XXXX...XXXX...', 'XXXX...XXXX...',
+    'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXX..XX..XX...', 'XXX..XX..XX...',
+    'XXXXXXXXXXXXXX', 'XXXXXXXXXXXXXX', 'XXX...........', 'XXX...........',
+    'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...'
+  ];
+  var LEGS = {
+    stand:  ['..XX....XX....', '..XX....XX....'],
+    walkA:  ['..XX..........', '..XX..........'],
+    walkB:  ['........XX....', '........XX....'],
+    air:    ['.XX......XX...', 'X..........X..'],
+    out:    ['..XXXXXXXXXXXX'],
+    dangle: ['...XX....XX...', '...XX....XX...', '...XX....XX...'],
+    crouch: ['.XXX....XXX...']
+  };
+  var CROUCH = BODY.slice(0, 4).concat(BODY.slice(6));
+  var FLAT = ['..XX.....XX...', 'XXXXXXXXXXX...', 'XXX......XX...', 'XXXXXXXXXXXXXX', 'XXXXXXXXXXX...', '.XX..XX..XX...'];
+  var SLEEP = ['..XX.....XX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXXXXX', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...'];
+  var DOC = ['XXXXXX..', 'X....XX.', 'X....X.X', 'X.XX.XXX', 'X......X', 'X.XXXX.X', 'X......X', 'X.XXXX.X', 'X......X', 'XXXXXXXX'];
+  var BOX = ['XXXXXXXXX', 'X...X...X', 'X...X...X', 'XXXXXXXXX', 'X.......X', 'X.......X', 'XXXXXXXXX'];
+  var CHECK = ['......X', '.....XX', 'X...XX.', 'XX.XX..', '.XXX...', '..X....'];
+  var BUBBLE = ['.XXXXXXXXXXX.', 'X...........X', 'X...........X', 'X...........X', '.XXXXXXXXXXX.', '...XX........', '...X.........'];
+  var BANG = ['.XXXXX.', 'X..X..X', 'X..X..X', 'X.....X', 'X..X..X', '.XXXXX.', '..XX...', '..X....'];
+  var ASK = ['.XXXXX.', 'X.XX..X', 'X...X.X', 'X..X..X', 'X.....X', 'X..X..X', '.XXXXX.', '..XX...', '..X....'];
+  var STARS = ['X...X', '.X.X.', '..X..', '.X.X.', 'X...X'];
+  var ZED = ['XXX', '..X', '.X.', 'XXX'];
+
+  function px(x, y) { g.fillRect(x | 0, y | 0, 1, 1); }
+  function line(x, y, w, h) { g.fillRect(x | 0, y | 0, w, h || 1); }
+  function bitmap(rows, x, y, flip) {
+    x = Math.round(x); y = Math.round(y);
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r], w = row.length;
+      for (var c = 0; c < w; c++) if (row[c] === 'X') px(x + (flip ? w - 1 - c : c), y + r);
+    }
+  }
+  function solid(rows, x, y, w, h) { g.fillStyle = '#000'; g.fillRect(Math.round(x), Math.round(y), w, h); g.fillStyle = '#fff'; bitmap(rows, x, y); }
+  function doc(x, y) { solid(DOC, x, y, 8, 10); }
+  function box(x, y) { solid(BOX, x, y, 9, 7); }
+  function sprite(cx, footY, o) {
+    var flip = (o.face || 1) < 0;
+    var body = (o.crouch ? CROUCH : BODY).slice();
+    var legs = LEGS[o.legs || 'stand'];
+    var top = Math.round(footY - body.length - legs.length - (o.bob || 0));
+    if (o.blink) body[o.crouch ? 4 : 6] = 'XXXXXXXXXXX...';
+    if (o.shut) { body[body.length - 6] = 'XXXXXXXXXXX...'; body[body.length - 5] = 'XXXXXXXXXXX...'; }
+    var left = Math.round(cx) - 5 - (flip ? 3 : 0);
+    g.fillStyle = '#000'; g.fillRect(left - 1, top, 16, body.length + legs.length); g.fillStyle = '#fff';
+    bitmap(body.concat(legs), left, top, flip);
+    return top;
+  }
+  function pose(rows, cx, footY, face) {
+    var left = Math.round(cx) - 5 - (face < 0 ? 3 : 0);
+    g.fillStyle = '#000'; g.fillRect(left - 1, footY - rows.length, 16, rows.length); g.fillStyle = '#fff';
+    bitmap(rows, left, footY - rows.length, face < 0);
+  }
+
+  // ---------- World ----------
+  var P = {
+    G:   { x0: -48, x1: 288, y: 206 },
+    L1a: { x0: -40, x1: 124, y: 162 },
+    L2a: { x0: -40, x1: 70,  y: 100 },
+    L1b: { x0: 156, x1: W,   y: 162 },
+    L2:  { x0: 84,  x1: 204, y: 118 },
+    L3:  { x0: 150, x1: W,   y: 74 },
+    TL:  { x0: -30, x1: 100, y: 34 },
+    TR:  { x0: 146, x1: W,   y: 34 }
+  };
+  var LADDERS = [{ x: 265, on: ['G', 'L3'] }, { x: 62, on: ['G', 'L1a'] }, { x: 44, on: ['L1a', 'L2a', 'TL'] }, { x: -24, on: ['G', 'L1a'] }, { x: 196, on: ['L2', 'L3', 'TR'] }];
+  var PILE = { p: 'L3', x: 232 }, TRAY = { p: 'G', x: 6 }, DESK_PICK = { p: 'G', x: 230 };
+  var BOARD_WATCH = { p: 'L1b', x: 196 };
+
+  // Routes between platforms: climb a ladder, or step off an edge and drop to whatever is below.
+  var adj = {};
+  Object.keys(P).forEach(function (id) { adj[id] = []; });
+  LADDERS.forEach(function (L) {
+    var on = L.on.slice().sort(function (a, b) { return P[a].y - P[b].y; });
+    for (var i = 0; i < on.length - 1; i++) {
+      adj[on[i]].push({ to: on[i + 1], kind: 'ladder', x: L.x });
+      adj[on[i + 1]].push({ to: on[i], kind: 'ladder', x: L.x });
+    }
+  });
+  function below(x, y) {
+    var best = null;
+    Object.keys(P).forEach(function (id) { var q = P[id]; if (q.y > y && x >= q.x0 && x <= q.x1 && (!best || q.y < P[best].y)) best = id; });
+    return best;
+  }
+  Object.keys(P).forEach(function (id) {
+    var p = P[id]; if (id === 'G') return;
+    [[p.x0 + 3, p.x0 - 4], [p.x1 - 3, p.x1 + 4]].forEach(function (e) {
+      if (e[1] < 2 - OX || e[1] > W - 2) return;
+      var q = below(e[1], p.y); if (q) adj[id].push({ to: q, kind: 'drop', x: e[0], out: e[1] });
+    });
+  });
+  function firstStep(from, to) {
+    if (from === to) return null;
+    var seen = {}, queue = [[from, null]]; seen[from] = 1;
+    while (queue.length) {
+      var cur = queue.shift();
+      for (var i = 0; i < adj[cur[0]].length; i++) {
+        var e = adj[cur[0]][i]; if (seen[e.to]) continue;
+        var first = cur[1] || e;
+        if (e.to === to) return first;
+        seen[e.to] = 1; queue.push([e.to, first]);
+      }
+    }
+    return null;
+  }
+
+  // ---------- State shared by the office ----------
+  var tick = 0, tray = 0, trayFlash = 0, cheer = 0, outTray = 1, stampPile = 0, boardLines = 0;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function chance(p) { return Math.random() < p; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function clampX(p, x) { return Math.max(P[p].x0 + 8, Math.min(P[p].x1 - 8, x)); }
+
+  // ---------- Agents ----------
+  var agents = [];
+  function Agent(role, p, x) {
+    this.role = role; this.p = p; this.x = x; this.y = P[p].y; this.face = chance(.5) ? 1 : -1;
+    this.state = 'idle'; this.timer = Math.floor(rnd(4, 20)); this.carry = false; this.seed = Math.floor(rnd(0, 97));
+    this.chatCool = Math.floor(rnd(10, 60)); this.say = null; this.sayT = 0; this.hurry = false; this.vy = 0;
+    agents.push(this);
+  }
+  Agent.prototype.go = function (p, x, then, run) {
+    this.goal = { p: p, x: clampX(p, x), then: then }; this.state = 'nav'; this.run = !!run; this.edge = null;
+  };
+  Agent.prototype.react = function (bitmapName, t) { this.say = bitmapName; this.sayT = t || 10; };
+  Agent.prototype.busy = function () { return /trip|getup|pickup|fall|climb|chat|sleep|sit|pick|drop/.test(this.state); };
+
+  Agent.prototype.decide = function () {
+    var a = this;
+    if (a.role === 'courier') {
+      if (a.carry) return a.deliver();
+      if (plot.basket > 0 && chance(plot.basket >= 3 ? .7 : .3)) {
+        a.go('L2a', PLOT_PICK, function () { a.face = -1; a.state = 'pick'; a.timer = 3; a.fromPlot = true; });
+        return;
+      }
+      if (chance(.78)) {
+        a.go(PILE.p, PILE.x - 6 + rnd(-2, 2), function () {
+          a.face = 1; a.state = 'pick'; a.timer = 4;
+        });
+        return;
+      }
+    }
+    if (a.role === 'runner') {
+      if (a.carry) return a.deliver();
+      if (outTray > 0 && chance(.85)) {
+        a.go(DESK_PICK.p, DESK_PICK.x, function () { a.face = -1; a.state = 'pick'; a.timer = 3; a.fromDesk = true; }, true);
+        return;
+      }
+    }
+    // Free time.
+    var r = Math.random();
+    if (a.role === 'wanderer' && r < .18) { a.state = 'sleep'; a.timer = Math.floor(rnd(40, 110)); return; }
+    if (r < .32) { a.sitEdge(); return; }
+    if (r < .42 && a.role === 'wanderer') { a.go(BOARD_WATCH.p, BOARD_WATCH.x + rnd(-14, 4), function () { a.face = 1; a.state = 'watch'; a.timer = Math.floor(rnd(20, 50)); }); return; }
+    var ids = Object.keys(P), dest = pick(ids);
+    a.go(dest, rnd(P[dest].x0, P[dest].x1), function () { a.state = 'idle'; a.timer = Math.floor(rnd(6, 30)); });
+  };
+  Agent.prototype.deliver = function () {
+    var a = this;
+    a.hurry = chance(.5);
+    a.go(TRAY.p, TRAY.x + 26 + rnd(-2, 3), function () { a.face = -1; a.state = 'drop'; a.timer = 3; }, a.hurry);
+  };
+  Agent.prototype.sitEdge = function () {
+    var a = this, p = P[a.p];
+    if (a.p === 'G') { a.state = 'idle'; a.timer = Math.floor(rnd(8, 24)); return; }
+    var left = Math.abs(a.x - p.x0) < Math.abs(a.x - p.x1);
+    a.go(a.p, left ? p.x0 + 6 : p.x1 - 6, function () { a.face = left ? -1 : 1; a.state = 'sit'; a.timer = Math.floor(rnd(24, 60)); });
+  };
+
+  Agent.prototype.update = function () {
+    var a = this;
+    if (a.sayT > 0) a.sayT--; else a.say = null;
+    if (a.chatCool > 0) a.chatCool--;
+    if (a.hop > 0) a.hop--;
+    switch (a.state) {
+      case 'idle': case 'watch':
+        if (--a.timer <= 0) a.decide();
+        break;
+      case 'sleep':
+        if (--a.timer <= 0) { a.state = 'idle'; a.timer = 6; a.react('ASK', 8); }
+        break;
+      case 'sit':
+        if (--a.timer <= 0) { a.state = 'idle'; a.timer = 2; }
+        break;
+      case 'pick':
+        if (--a.timer <= 0) {
+          if (a.fromPlot) {
+            a.fromPlot = false;
+            if (plot.basket > 0) plot.basket--;
+            else { a.state = 'idle'; a.timer = 4; a.react('ASK', 8); break; }
+          }
+          a.carry = true;
+          if (a.fromDesk) { outTray = Math.max(0, outTray - 1); a.fromDesk = false; }
+          if (a.role === 'courier' && chance(.15)) { a.reading = true; a.sitEdge(); } else a.deliver();
+        }
+        break;
+      case 'drop':
+        if (--a.timer <= 0) {
+          a.carry = false; tray++;
+          if (tray >= 5) { tray = 0; trayFlash = 14; cheer = 6; agents.forEach(function (b) { if (!b.busy() && b.state !== 'nav') b.hop = 4; }); }
+          if (chance(.6)) a.hop = 4;
+          a.state = 'idle'; a.timer = Math.floor(rnd(2, 14));
+        }
+        break;
+      case 'chat':
+        if (--a.timer <= 0) { a.state = 'idle'; a.timer = Math.floor(rnd(2, 10)); a.chatCool = Math.floor(rnd(60, 140)); a.partner = null; }
+        break;
+      case 'trip':
+        if (--a.timer <= 0) { a.state = 'getup'; a.timer = 2; }
+        break;
+      case 'getup':
+        if (--a.timer <= 0) {
+          var d = a.floorDoc;
+          a.go(a.p, d.x + 4 + (a.x > d.x ? 6 : -6), function () { a.face = a.x > d.x + 4 ? -1 : 1; a.state = 'pickup'; a.timer = 3; });
+        }
+        break;
+      case 'pickup':
+        if (--a.timer <= 0) { a.carry = true; a.floorDoc = null; a.deliver(); }
+        break;
+      case 'climb':
+        var dir = a.ty < a.y ? -1 : 1;
+        a.y += dir * 2;
+        if ((dir < 0 && a.y <= a.ty) || (dir > 0 && a.y >= a.ty)) { a.y = a.ty; a.p = a.edge.to; a.state = 'nav'; a.edge = null; }
+        break;
+      case 'fall':
+        if (Math.abs(a.x - a.edge.out) > .5) { a.x += Math.sign(a.edge.out - a.x) * Math.min(3, Math.abs(a.edge.out - a.x)); break; }
+        a.x = a.edge.out;
+        a.vy += 1.4; a.y += a.vy;
+        if (a.y >= P[a.edge.to].y) { a.y = P[a.edge.to].y; a.p = a.edge.to; a.vy = 0; a.edge = null; a.state = 'land'; a.timer = 1; }
+        break;
+      case 'land':
+        if (--a.timer <= 0) a.state = 'nav';
+        break;
+      case 'nav':
+        a.navigate();
+        break;
+    }
+  };
+  Agent.prototype.navigate = function () {
+    var a = this, goal = a.goal;
+    var tx;
+    if (a.p === goal.p) tx = goal.x;
+    else {
+      if (!a.edge) a.edge = firstStep(a.p, goal.p);
+      if (!a.edge) { a.state = 'idle'; a.timer = 4; return; }
+      tx = a.edge.x;
+    }
+    var speed = a.run ? 4 : 3, dx = tx - a.x;
+    if (Math.abs(dx) > 0) {
+      a.face = dx > 0 ? 1 : -1;
+      a.x += Math.sign(dx) * Math.min(speed, Math.abs(dx));
+      a.walking = true;
+      // Running with paperwork is risky.
+      if (a.carry && a.run && a.p !== 'G' && chance(.03)) return a.trip();
+      return;
+    }
+    a.walking = false;
+    if (a.p === goal.p) { a.state = 'idle'; var then = goal.then; a.goal = null; if (then) then(); return; }
+    if (a.edge.kind === 'ladder') { a.state = 'climb'; a.ty = P[a.edge.to].y; }
+    else { a.state = 'fall'; a.vy = 0; }
+  };
+  Agent.prototype.trip = function () {
+    var a = this, p = P[a.p];
+    a.state = 'trip'; a.timer = Math.floor(rnd(7, 12)); a.carry = false; a.walking = false;
+    var dx = Math.max(p.x0 + 2, Math.min(p.x1 - 10, a.x + a.face * 16 - 4));
+    a.floorDoc = { p: a.p, x: dx, fly: 3, fromX: a.x - 4 };
+    agents.forEach(function (b) {
+      if (b !== a && Math.abs(b.x - a.x) < 60 && Math.abs(b.y - a.y) < 50 && !b.busy()) { b.react('BANG', 10); b.face = a.x > b.x ? 1 : -1; }
+    });
+  };
+
+  // Crew.
+  new Agent('courier', 'L3', 210); new Agent('courier', 'G', 120); new Agent('courier', 'L2', 120);
+  new Agent('runner', 'G', 236);
+  new Agent('wanderer', 'TL', 24); new Agent('wanderer', 'TL', 62); new Agent('wanderer', 'TR', 172); new Agent('wanderer', 'L1a', 90);
+  new Agent('courier', 'L2a', 40); new Agent('wanderer', 'L1a', -20); new Agent('wanderer', 'G', -30);
+
+  function chatCheck() {
+    for (var i = 0; i < agents.length; i++) for (var j = i + 1; j < agents.length; j++) {
+      var a = agents[i], b = agents[j];
+      if (a.p !== b.p || a.busy() || b.busy() || a.chatCool > 0 || b.chatCool > 0) continue;
+      if (a.state === 'nav' && a.run) continue; if (b.state === 'nav' && b.run) continue;
+      var d = Math.abs(a.x - b.x);
+      if (d < 26 && d > 9 && chance(.35)) {
+        var t = Math.floor(rnd(18, 44));
+        [a, b].forEach(function (c) { c.resume = c.state === 'nav' ? c.goal : null; c.state = 'chat'; c.timer = t; });
+        a.partner = b; b.partner = a; a.face = b.x > a.x ? 1 : -1; b.face = -a.face;
+        a.speaker = chance(.5); b.speaker = !a.speaker; a.topic = pick(['BUBBLE', 'BUBBLE', 'BUBBLE', 'BANG', 'ASK']); b.topic = pick(['BUBBLE', 'BUBBLE', 'BANG', 'ASK']);
+      }
+    }
+  }
+
+  // Stationary workers and the lift.
+  var deskT = Math.floor(rnd(20, 50)), stampT = 0, boardT = 0, liftT = 0;
+  var PLOT_PICK = 26;
+  var plot = { x: -8, face: -1, state: 'print', t: 0, sheet: 0, carry: false, basket: 1, walk: false, crouch: false, ask: 0 };
+  function plotTick() {
+    var p = plot;
+    if (p.ask > 0) p.ask--;
+    switch (p.state) {
+      case 'print':
+        if (chance(.75)) p.sheet++;
+        if (p.sheet >= 10) { p.state = 'tear'; p.t = 2; p.crouch = true; }
+        break;
+      case 'tear': if (--p.t <= 0) { p.crouch = false; p.carry = true; p.sheet = 0; p.state = 'out'; p.face = 1; } break;
+      case 'out':
+        if (p.x < 4) { p.x += 3; p.walk = true; }
+        else { p.x = 4; p.walk = false; p.wait = (p.wait || 0) + 1; if (p.basket < 4 || p.wait > 18) { p.wait = 0; p.state = 'drop'; p.t = 2; p.crouch = true; } else if (!p.ask && chance(.15)) p.ask = 8; }
+        break;
+      case 'drop': if (--p.t <= 0) { p.crouch = false; p.carry = false; p.basket = Math.min(6, p.basket + 1); p.state = 'back'; p.face = -1; } break;
+      case 'back':
+        if (p.x > -8) { p.x -= 3; p.walk = true; }
+        else { p.x = -8; p.walk = false; p.state = 'print'; }
+        break;
+    }
+  }
+  function officeTick() {
+    plotTick();
+    if (--deskT <= 0) { if (outTray < 3) outTray++; deskT = Math.floor(rnd(30, 80)); }
+    stampT++; if (stampT % 6 === 3 && chance(.8)) { stampPile = (stampPile + 1) % 6; }
+    boardT++; if (boardT % 12 === 0) boardLines = boardLines >= 4 ? (chance(.5) ? 0 : 4) : boardLines + 1;
+    liftT = (liftT + 1) % 64;
+    if (trayFlash > 0) trayFlash--;
+    if (cheer > 0) cheer--;
+    for (var pk in pokes) if (pokes[pk] > 0) pokes[pk]--;
+    // Agents talking swap who speaks now and then.
+    agents.forEach(function (a) { if (a.state === 'chat' && a.partner && tick % 10 === 0 && chance(.5)) { a.speaker = !a.speaker; a.partner.speaker = !a.speaker; } });
+  }
+
+  // ---------- Drawing ----------
+  function blink(a) { return ((tick + a.seed * 3) % (20 + a.seed % 17)) === 0; }
+  function draw() {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = '#000'; g.fillRect(0, 0, CW, H); g.fillStyle = '#fff';
+    g.setTransform(1, 0, 0, 1, OX, 0);
+    var f2 = tick % 2;
+    Object.keys(P).forEach(function (id) { var p = P[id]; line(p.x0, p.y, p.x1 - p.x0, 2); });
+    LADDERS.forEach(function (L) {
+      var ys = L.on.map(function (id) { return P[id].y; }), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+      line(L.x - 4, y0, 1, y1 - y0); line(L.x + 3, y0, 1, y1 - y0);
+      for (var y = y0 + 4; y < y1; y += 6) line(L.x - 3, y, 6);
+    });
+
+    // Pile.
+    doc(PILE.x + 2, P.L3.y - 10); doc(PILE.x - 1, P.L3.y - 12); doc(PILE.x + 4, P.L3.y - 15 + (tick % 9 === 0 ? -1 : 0)); doc(PILE.x, P.L3.y - 17);
+
+    // Tray.
+    var gy = P.G.y;
+    line(TRAY.x, gy - 8, 1, 8); line(TRAY.x + 17, gy - 8, 1, 8);
+    for (var d = 0; d < tray; d++) line(TRAY.x + 3, gy - 2 - d * 2, 12);
+    if (trayFlash > 0 && f2 === 0) { for (var d2 = 0; d2 < 5; d2++) line(TRAY.x + 3, gy - 2 - d2 * 2, 12); bitmap(CHECK, TRAY.x + 5, gy - 20); }
+
+    // Desk worker.
+    line(174, gy - 12, 13, 1); line(180, gy - 11, 1, 11); line(177, gy - 1, 7, 1);
+    var typing = (tick % 50) < 40 && !pokes.desk;
+    var dtop = sprite(180, gy - 11, { legs: 'out', blink: tick % 23 === 0, bob: pokes.desk > 5 ? 4 : typing && f2 ? 1 : 0, shut: !typing && f2 });
+    if (pokes.desk) bitmap(BANG, 177, dtop - 10);
+    line(194, gy - 16, 28, 1); line(196, gy - 15, 1, 15); line(219, gy - 15, 1, 15);
+    line(202, gy - 17, 16, 1);
+    line(204, gy - 29, 14, 1); line(204, gy - 29, 1, 12); line(217, gy - 29, 1, 12);
+    if (typing) for (var l = 0; l < 3; l++) line(206, gy - 27 + l * 3, 2 + Math.floor(Math.random() * 9));
+    for (var o = 0; o < outTray; o++) line(222 - 9, gy - 18 - o * 2, 7);
+
+    // Stamper on level 2.
+    var sy2 = P.L2.y, down = stampT % 6 === 2 || stampT % 6 === 3;
+    line(168, sy2 - 10, 20, 1); line(170, sy2 - 9, 1, 9); line(185, sy2 - 9, 1, 9);
+    doc(174, sy2 - 20);
+    var stop2 = sprite(160, sy2, { face: 1, blink: tick % 29 === 0, bob: pokes.stamp > 5 ? 4 : down ? 0 : 1 });
+    if (pokes.stamp) bitmap(BANG, 157, stop2 - 10);
+    var sy = down ? sy2 - 24 : sy2 - 31;
+    line(175, sy, 6, 3); line(177, sy - 3, 2, 3);
+    for (var s2 = 0; s2 < stampPile; s2++) line(189, sy2 - 2 - s2 * 2, 9);
+
+    // Whiteboard on level 1.
+    var by = P.L1b.y;
+    line(224, by - 30, 28, 1); line(224, by - 12, 28, 1); line(224, by - 30, 1, 19); line(251, by - 30, 1, 19);
+    line(230, by - 11, 1, 11); line(245, by - 11, 1, 11);
+    for (var w = 0; w < boardLines; w++) line(227, by - 27 + w * 4, 6 + ((w * 7) % 15), 1);
+    var lookBack = (boardT % 40) > 30;
+    var ptop = sprite(212, by, { face: lookBack || pokes.board ? -1 : 1, blink: tick % 31 === 0, shut: (lookBack || pokes.board) && f2, bob: pokes.board > 5 ? 4 : 0 });
+    if (pokes.board) bitmap(BANG, 209, ptop - 10);
+
+    // Lift with its operator, moving in steps.
+    line(132, P.L1b.y - 22, 1, gy - P.L1b.y + 22); line(152, P.L1b.y - 22, 1, gy - P.L1b.y + 22); line(132, P.L1b.y - 22, 21, 1);
+    var lt = liftT, span = gy - P.L1b.y, ly;
+    if (lt < 10) ly = gy; else if (lt < 24) ly = gy - span * Math.floor((lt - 10) / 14 * 8) / 8;
+    else if (lt < 34) ly = P.L1b.y; else if (lt < 48) ly = P.L1b.y + span * Math.floor((lt - 34) / 14 * 8) / 8; else ly = gy;
+    line(134, ly, 17, 2);
+    var ltop = sprite(142, ly, { face: lt < 34 ? 1 : -1, blink: tick % 37 === 5, bob: pokes.lift > 5 ? 4 : 0 });
+    if (pokes.lift) bitmap(BANG, 139, ltop - (lt >= 5 && lt < 28 ? 18 : 10));
+    if (lt >= 5 && lt < 28) box(138, ltop - 8);
+    box(158, gy - 7); box(167, gy - 7); box(162, gy - 14);
+    var stackUp = Math.floor(tick / 64) % 4;
+    for (var bu = 0; bu < stackUp; bu++) box(158 + (bu % 2) * 2, P.L1b.y - 7 - bu * 7);
+
+    // Plotter on the new level.
+    var py = P.L2a.y, printing = plot.state === 'print';
+    line(-36, py - 12, 17, 1); line(-36, py - 12, 1, 12); line(-20, py - 12, 1, 12); line(-36, py - 4, 17, 1);
+    line(-34, py - 9, 2 + (printing ? (tick % 3) * 5 : 0), 2);
+    if (plot.sheet > 0) {
+      g.fillStyle = '#000'; g.fillRect(-33, py - 12 - plot.sheet, 11, plot.sheet); g.fillStyle = '#fff';
+      line(-33, py - 12 - plot.sheet, 1, plot.sheet); line(-23, py - 12 - plot.sheet, 1, plot.sheet); line(-33, py - 12 - plot.sheet, 11, 1);
+      for (var pl = 0; pl < plot.sheet - 2; pl += 3) line(-31, py - 10 - plot.sheet + pl, 3 + ((pl * 5) % 5), 1);
+    }
+    // Basket the couriers collect from.
+    line(14, py - 7, 1, 7); line(27, py - 7, 1, 7);
+    for (var bk = 0; bk < plot.basket; bk++) line(16, py - 2 - bk * 2, 10);
+    var ptopP = sprite(plot.x, py, { face: plot.face, crouch: plot.crouch, legs: plot.crouch ? 'crouch' : plot.walk ? (tick % 2 ? 'walkA' : 'walkB') : 'stand',
+      blink: tick % 27 === 3, bob: pokes.plot > 5 ? 4 : 0, shut: printing && tick % 16 > 12 && f2 });
+    if (plot.carry && !plot.crouch) doc(plot.x - 4, ptopP - 11);
+    if (pokes.plot || plot.ask) bitmap(pokes.plot ? BANG : ASK, plot.x - 3, ptopP - (plot.carry ? 21 : 10));
+    // A plant by the door on the ground floor.
+    line(-42, gy - 5, 9, 5); line(-41, gy - 6, 7, 1);
+    bitmap(['..X.X..', 'X..X..X', '.X.X.X.', '..XXX..', '...X...'], -41, gy - 11);
+
+    // Mobile crew, back to front.
+    agents.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (a) {
+      var legs = 'stand', bob = a.hop > 0 ? [0, 3, 5, 3][a.hop % 4] : 0, top;
+      if (a.state === 'nav' && a.walking) legs = ((tick + a.seed) % 2) ? 'walkA' : 'walkB';
+      if (a.state === 'climb') legs = ((tick + a.seed) % 2) ? 'walkA' : 'walkB';
+      if (a.state === 'fall') legs = 'air';
+      if (a.state === 'trip') { pose(FLAT, a.x, a.y, a.face); top = a.y - 6; if (tick % 4 < 2) bitmap(STARS, a.x - 2, a.y - 13); }
+      else if (a.state === 'sleep') {
+        pose(SLEEP, a.x, a.y, a.face); top = a.y - 8;
+        for (var z = 0; z < 3; z++) { var zt = (tick + z * 5) % 15; if (zt < 10) bitmap(ZED, a.x + 4 + z + Math.floor(zt / 3), a.y - 12 - zt); }
+      } else if (a.state === 'sit') {
+        top = sprite(a.x, a.y + 3, { face: a.face, legs: 'dangle', blink: blink(a) });
+      } else {
+        var crouch = a.state === 'getup' || a.state === 'pickup' || a.state === 'land' || a.state === 'pick' || a.state === 'drop';
+        var talking = a.state === 'chat' && a.speaker && f2;
+        top = sprite(a.x, a.y, { face: a.face, legs: crouch ? 'crouch' : legs, crouch: crouch, bob: bob, blink: blink(a), shut: talking });
+      }
+      var hx = Math.round(a.x) - 4, hy = top - 11;
+      if (a.carry) {
+        if (a.state === 'sit') doc(a.x + a.face * 11 - 4, top + 2);
+        else doc(hx, hy);
+      }
+      if (a.floorDoc) {
+        var fd = a.floorDoc;
+        if (fd.fly > 0) { doc(fd.fromX + (fd.x - fd.fromX) * (1 - fd.fly / 3), P[fd.p].y - 10 - fd.fly * 4); fd.fly--; }
+        else doc(fd.x, P[fd.p].y - 10);
+      }
+      // Speech.
+      if (a.state === 'chat' && a.speaker) {
+        var art = a.topic === 'BANG' ? BANG : a.topic === 'ASK' ? ASK : BUBBLE;
+        var bx = a.face > 0 ? a.x - 2 : a.x - 11;
+        bitmap(art, bx, top - art.length - 2, a.face < 0);
+        if (art === BUBBLE) for (var k = 0; k < tick % 4; k++) px(bx + 3 + k * 3, top - art.length);
+      } else if (a.say) {
+        var art2 = a.say === 'BANG' ? BANG : ASK;
+        bitmap(art2, a.x - 3, top - art2.length - 2);
+      }
+    });
+  }
+
+  // ---------- Poking ----------
+  // Click a T1CK: it jumps and shouts, or drops what it is carrying. The ones at their desks just jump.
+  var pokes = { desk: 0, stamp: 0, board: 0, lift: 0, plot: 0 };
+  function liftY() {
+    var gy = P.G.y, lt = liftT, span = gy - P.L1b.y;
+    if (lt < 10) return gy;
+    if (lt < 24) return gy - span * Math.floor((lt - 10) / 14 * 8) / 8;
+    if (lt < 34) return P.L1b.y;
+    if (lt < 48) return P.L1b.y + span * Math.floor((lt - 34) / 14 * 8) / 8;
+    return gy;
+  }
+  function hitTest(x, y) {
+    var best = null, bd = 14;
+    agents.forEach(function (a) { var d = Math.hypot(a.x - x, a.y - 9 - y); if (d < bd) { bd = d; best = a; } });
+    if (best) return best;
+    var fixed = [['desk', 180, P.G.y - 11], ['stamp', 160, P.L2.y], ['board', 212, P.L1b.y], ['lift', 142, liftY()], ['plot', plot.x, P.L2a.y]];
+    for (var i = 0; i < fixed.length; i++) if (Math.hypot(fixed[i][1] - x, fixed[i][2] - 9 - y) < 13) return fixed[i][0];
+    return null;
+  }
+  function poke(t) {
+    if (typeof t === 'string') { pokes[t] = 10; return; }
+    var a = t;
+    if (a.state === 'sleep') { a.state = 'idle'; a.timer = 6; a.hop = 4; a.react('BANG', 10); return; }
+    if (/trip|getup|pickup|climb|fall/.test(a.state)) { a.react('ASK', 8); return; }
+    if (a.carry && /nav|idle|watch/.test(a.state) && chance(.6)) { a.trip(); a.react('BANG', 10); return; }
+    if (a.state === 'chat' && a.partner) a.partner.react('ASK', 8);
+    a.hop = 4; a.react(chance(.65) ? 'BANG' : 'ASK', 10);
+  }
+  function logical(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * CW / r.width - OX, y: (e.clientY - r.top) * H / r.height }; }
+  cv.addEventListener('click', function (e) { var p = logical(e), t = hitTest(p.x, p.y); if (t) { poke(t); draw(); } });
+  cv.addEventListener('mousemove', function (e) { var p = logical(e); cv.style.cursor = hitTest(p.x, p.y) ? 'pointer' : ''; });
+
+  function step() {
+    tick++;
+    officeTick();
+    agents.forEach(function (a) { a.update(); });
+    chatCheck();
+    draw();
+  }
+
+  function fit() {
+    var w = cv.parentNode.getBoundingClientRect().width;
+    if (!w) return;
+    var s = w >= CW * 2 ? Math.min(2, Math.floor(w / CW)) : w / CW;
+    cv.style.width = Math.floor(CW * s) + 'px'; cv.style.height = Math.floor(H * s) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  document.addEventListener('arcero:view', fit);
+  window.__t1ckStep = function (n) { for (var i = 0; i < (n || 1); i++) step(); };
+
+  // Let the office warm up so it starts mid-flow rather than everyone standing still.
+  for (var i = 0; i < 40; i++) { tick++; officeTick(); agents.forEach(function (a) { a.update(); }); chatCheck(); }
+  draw();
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+  var last = 0;
+  function frame(ms) {
+    if (ms - last >= 1000 / FPS && cv.offsetParent !== null) { last = ms; step(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  // T1CK around the site: small 1-bit scenes that share the homepage sprites.
+  // sort: two T1CKs turn a messy pile into neat stacks (Services).
+  // walk: one T1CK pottering along the footer line.
+  // done: a T1CK holding your request (booking confirmation).
+  // lost: a T1CK reading a map, badly (404).
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FPS = 8;
+
+  var BODY = [
+    '..XX.....XX...', '..XX.....XX...', 'XXXX...XXXX...', 'XXXX...XXXX...',
+    'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXX..XX..XX...', 'XXX..XX..XX...',
+    'XXXXXXXXXXXXXX', 'XXXXXXXXXXXXXX', 'XXX...........', 'XXX...........',
+    'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...'
+  ];
+  var LEGS = {
+    stand:  ['..XX....XX....', '..XX....XX....'],
+    walkA:  ['..XX..........', '..XX..........'],
+    walkB:  ['........XX....', '........XX....'],
+    crouch: ['.XXX....XXX...']
+  };
+  var CROUCH = BODY.slice(0, 4).concat(BODY.slice(6));
+  var SLEEP = ['..XX.....XX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXXXXX', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...', 'XXXXXXXXXXX...'];
+  var DOC = ['XXXXXX..', 'X....XX.', 'X....X.X', 'X.XX.XXX', 'X......X', 'X.XXXX.X', 'X......X', 'X.XXXX.X', 'X......X', 'XXXXXXXX'];
+  var TILT = ['....XXXXXXX', '...X.....X.', '...X.XXX.X.', '..X.....X..', '..X.XXX.X..', '.X.....X...', '.X.XXX.X...', 'X.....X....', 'XXXXXXX....'];
+  var CHECK = ['......X', '.....XX', 'X...XX.', 'XX.XX..', '.XXX...', '..X....'];
+  var BANG = ['.XXXXX.', 'X..X..X', 'X..X..X', 'X.....X', 'X..X..X', '.XXXXX.', '..XX...', '..X....'];
+  var ASK = ['.XXXXX.', 'X.XX..X', 'X...X.X', 'X..X..X', 'X.....X', 'X..X..X', '.XXXXX.', '..XX...', '..X....'];
+  var ZED = ['XXX', '..X', '.X.', 'XXX'];
+  var MAP = [
+    'XXXXXXXXXXXXXXX', 'X....X....XX.XX', 'X....X....X.X.X', 'X....X..X.XX.XX', 'X....X.X..X...X',
+    'X..X.XX...X...X', 'X.X..X....X...X', 'X....X....X...X', 'XXXXXXXXXXXXXXX'
+  ];
+  var BUBBLES = { BANG: BANG, ASK: ASK };
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function chance(p) { return Math.random() < p; }
+  function hopBob(h) { return h > 0 ? [0, 3, 5, 3][h % 4] : 0; }
+
+  // Drawing kit bound to one canvas.
+  function kit(g) {
+    var k = {};
+    k.clear = function (W, H) { g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; };
+    k.line = function (x, y, w, h) { g.fillRect(x | 0, y | 0, w, h || 1); };
+    k.blank = function (x, y, w, h) { g.fillStyle = '#000'; g.fillRect(x | 0, y | 0, w, h); g.fillStyle = '#fff'; };
+    k.bitmap = function (rows, x, y, flip, vflip) {
+      x = Math.round(x); y = Math.round(y);
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[vflip ? rows.length - 1 - r : r], w = row.length;
+        for (var c = 0; c < w; c++) if (row[c] === 'X') g.fillRect(x + (flip ? w - 1 - c : c), y + r, 1, 1);
+      }
+    };
+    k.solid = function (rows, x, y, flip, vflip) {
+      g.fillStyle = '#000'; g.fillRect(Math.round(x), Math.round(y), rows[0].length, rows.length); g.fillStyle = '#fff';
+      k.bitmap(rows, x, y, flip, vflip);
+    };
+    k.doc = function (x, y) { k.solid(DOC, x, y); };
+    k.sprite = function (cx, footY, o) {
+      var flip = (o.face || 1) < 0;
+      var body = (o.crouch ? CROUCH : BODY).slice();
+      var legs = LEGS[o.legs || (o.crouch ? 'crouch' : 'stand')];
+      var top = Math.round(footY - body.length - legs.length - (o.bob || 0));
+      if (o.blink) body[o.crouch ? 4 : 6] = 'XXXXXXXXXXX...';
+      if (o.shut) { body[body.length - 6] = 'XXXXXXXXXXX...'; body[body.length - 5] = 'XXXXXXXXXXX...'; }
+      var left = Math.round(cx) - 5 - (flip ? 3 : 0);
+      g.fillStyle = '#000'; g.fillRect(left - 1, top, 16, body.length + legs.length); g.fillStyle = '#fff';
+      k.bitmap(body.concat(legs), left, top, flip);
+      return top;
+    };
+    k.pose = function (rows, cx, footY, face) {
+      var left = Math.round(cx) - 5 - (face < 0 ? 3 : 0);
+      g.fillStyle = '#000'; g.fillRect(left - 1, footY - rows.length, 16, rows.length); g.fillStyle = '#fff';
+      k.bitmap(rows, left, footY - rows.length, face < 0);
+    };
+    k.say = function (name, cx, top) { var art = BUBBLES[name]; if (art) k.bitmap(art, cx - 3, top - art.length - 2); };
+    return k;
+  }
+
+  // A T1CK's shared bits: blinking, hopping, talking, a speech bubble.
+  function crew(x, face, seed) {
+    return { x: x, face: face, seed: seed, hop: 0, talk: 0, say: null, sayT: 0, crouch: false, walking: false, t: 0 };
+  }
+  function tickCrew(c) {
+    if (c.hop > 0) c.hop--;
+    if (c.talk > 0) c.talk--;
+    if (c.sayT > 0) c.sayT--; else c.say = null;
+  }
+  function look(c, tick, extra) {
+    var o = { face: c.face, crouch: c.crouch, bob: c.crouch ? 0 : hopBob(c.hop), blink: ((tick + c.seed * 3) % (19 + c.seed % 13)) === 0, shut: c.talk > 0 && tick % 2 === 1 };
+    if (c.walking) o.legs = (tick + c.seed) % 2 ? 'walkA' : 'walkB';
+    for (var key in extra) o[key] = extra[key];
+    return o;
+  }
+  function hitCrew(c, footY, x, y) { return Math.abs(x - c.x) < 10 && y > footY - 24 && y < footY + 3; }
+  function startle(c, name) { c.hop = 4; c.say = name || (chance(.7) ? 'BANG' : 'ASK'); c.sayT = 10; }
+
+  // ---------- Services: sorting a messy pile into neat stacks ----------
+  function sortScene(k) {
+    var W = 204, H = 104, FY = 98, TY = 78, TX0 = 34, TX1 = 106, PX = 42, HEAD = FY - 18 - 11;
+    // The client crate: big, on the floor to the right of the catcher.
+    var CX = 146, CWd = 52, CT = FY - 42;
+    var FONT = { F: ['XXX', 'X..', 'XX.', 'X..', 'X..'], O: ['XXX', 'X.X', 'X.X', 'X.X', 'XXX'], R: ['XX.', 'X.X', 'XX.', 'X.X', 'X.X'], C: ['XXX', 'X..', 'X..', 'X..', 'XXX'],
+      L: ['X..', 'X..', 'X..', 'X..', 'XXX'], I: ['XXX', '.X.', '.X.', '.X.', 'XXX'], E: ['XXX', 'X..', 'XX.', 'X..', 'XXX'], N: ['X..X', 'XX.X', 'X.XX', 'X..X', 'X..X'],
+      T: ['XXX', '.X.', '.X.', '.X.', '.X.'], ' ': ['..', '..', '..', '..', '..'] };
+    var LABEL = ['', '', '', '', ''];
+    'FOR CLIENT'.split('').forEach(function (ch, i) { for (var r = 0; r < 5; r++) LABEL[r] += (i ? '.' : '') + FONT[ch][r]; });
+    var A = crew(20, 1, 3), B = crew(122, -1, 11);
+    var pile = [], filed = 0, lob = null, flying = null, floorDoc = null, rain = [], rainQ = 0, cheerT = 0, tick = 0;
+    function sheet() { return { dx: Math.round(rnd(-5, 5)), tilt: chance(.4), flip: chance(.5), kind: Math.floor(rnd(0, 3)) }; }
+    for (var i = 0; i < 9; i++) pile.push(sheet());
+    A.state = 'wait'; A.t = 4; B.state = 'idle';
+
+    function toss() {
+      var r = Math.random(), f = { d: A.carry, x0: A.x - 4, y0: HEAD, u: 0 };
+      if (r < .13) { f.kind = 'short'; f.x1 = Math.round(rnd(50, 82)); f.y1 = FY - 10; f.T = 5; f.peak = 10; }
+      else if (r < .25) { f.kind = 'high'; f.x1 = B.x - 4; f.y1 = HEAD - 5; f.T = 7; f.peak = 40; }
+      else { f.kind = 'ok'; f.x1 = B.x - 4; f.y1 = HEAD; f.T = 6; f.peak = 24; }
+      flying = f; A.carry = null; A.hop = 2;
+    }
+    function walkTo(c, tx, then) { c.state = 'walk'; c.tx = tx; c.then = then; }
+    function walk(c) {
+      var dx = c.tx - c.x;
+      if (dx) { c.face = dx > 0 ? 1 : -1; c.x += Math.sign(dx) * Math.min(3, Math.abs(dx)); c.walking = true; return; }
+      c.walking = false; var then = c.then; c.then = null; then();
+    }
+    function allDone() { return !pile.length && !A.carry && !B.carry && !flying && !lob && !floorDoc && !rainQ && !rain.length; }
+
+    function step() {
+      tick++; tickCrew(A); tickCrew(B);
+      // A: picks from the pile and throws it across.
+      switch (A.state) {
+        case 'wait': if (--A.t <= 0) { if (pile.length) { A.state = 'pick'; A.t = 2; A.crouch = true; A.face = 1; } else A.t = 3; } break;
+        case 'pick': if (--A.t <= 0) { A.crouch = false; A.carry = pile.pop(); A.state = 'hold'; A.t = chance(.3) ? 4 : 2; if (chance(.2)) A.talk = 4; } break;
+        case 'hold': if (--A.t <= 0) { if (flying || lob || B.carry) A.t = 1; else { toss(); A.state = 'wait'; A.t = Math.floor(rnd(2, 6)); } } break;
+        case 'stare': if (--A.t <= 0) walkTo(A, floorDoc.x + 2, function () { A.face = 1; A.state = 'grab'; A.t = 2; A.crouch = true; }); break;
+        case 'grab': if (--A.t <= 0) { A.crouch = false; A.carry = floorDoc.d; floorDoc = null; walkTo(A, 20, function () { A.face = 1; A.state = 'hold'; A.t = 2; }); } break;
+        case 'walk': walk(A); break;
+      }
+      // The sheet in the air.
+      if (flying) {
+        flying.u++;
+        if (flying.u >= flying.T) {
+          if (flying.kind === 'short') {
+            floorDoc = { d: flying.d, x: flying.x1 };
+            B.say = 'BANG'; B.sayT = 8; A.say = 'ASK'; A.sayT = 8; A.state = 'stare'; A.t = 3;
+          } else {
+            B.carry = flying.d; B.state = 'hold'; B.t = 2; B.face = -1;
+            if (flying.kind === 'high') B.hop = 4;
+          }
+          flying = null;
+        }
+      }
+      // The lob into the crate.
+      if (lob) {
+        lob.u++;
+        if (lob.u >= lob.T) {
+          lob = null; filed++;
+          if (chance(.25)) B.talk = 4;
+          if (allDone()) { cheerT = 18; A.hop = 4; B.hop = 4; }
+        }
+      }
+      // B: catches it, turns and lobs it into the client crate.
+      switch (B.state) {
+        case 'idle':
+          if (B.face > 0 && --B.t <= 0) B.face = -1;
+          else if (B.face < 0 && chance(.02)) { B.face = 1; B.t = 5; }
+          break;
+        case 'hold': if (--B.t <= 0) { B.face = 1; B.state = 'aim'; B.t = 1; } break;
+        case 'aim':
+          if (--B.t <= 0) {
+            lob = { x0: B.x - 4, y0: HEAD, x1: CX + Math.round(rnd(6, CWd - 14)), y1: CT + 8, u: 0, T: 6, peak: 22 };
+            B.carry = null; B.hop = 2; B.state = 'idle'; B.t = 4;
+          }
+          break;
+      }
+      // Batch filed: tick, hop, then a fresh messy pile rains in.
+      if (cheerT > 0) {
+        cheerT--;
+        if (cheerT === 9) { A.hop = 4; B.hop = 4; }
+        if (cheerT === 0) { filed = 0; rainQ = 9; A.say = 'ASK'; A.sayT = 10; B.say = 'BANG'; B.sayT = 8; }
+      }
+      if (rainQ > 0 && tick % 2 === 0) { rainQ--; var s = sheet(); s.y = -12; s.vy = 0; rain.push(s); }
+      for (var r = rain.length - 1; r >= 0; r--) {
+        var d = rain[r], land = TY - 10 - pile.length * 3;
+        d.vy += 2; d.y += d.vy;
+        if (d.y >= land) { pile.push(d); rain.splice(r, 1); }
+      }
+    }
+
+    function draw() {
+      k.clear(W, H);
+      var f2 = tick % 2;
+      k.line(0, FY, W, 2);
+      k.line(TX0, TY, TX1 - TX0, 2); k.line(TX0 + 5, TY + 2, 1, FY - TY - 2); k.line(TX1 - 6, TY + 2, 1, FY - TY - 2);
+      // The pile: everything at odd angles.
+      pile.forEach(function (d, i) { k.solid(d.tilt ? TILT : DOC, PX + d.dx - 4, TY - 10 - i * 3, d.flip); });
+      rain.forEach(function (d) { k.solid(d.tilt ? TILT : DOC, PX + d.dx - 4, d.y, d.flip); });
+      // The client crate: sheets peek over the rim, a lob drops in behind the front.
+      for (var pk = 0; pk < Math.min(7, filed); pk++) k.solid(pk % 2 ? TILT : DOC, CX + 5 + ((pk * 17) % (CWd - 16)), CT - 3 - (pk % 3) * 2, pk % 3 === 1);
+      if (lob) { var v = lob.u / lob.T; k.doc(lob.x0 + (lob.x1 - lob.x0) * v, lob.y0 + (lob.y1 - lob.y0) * v - lob.peak * 4 * v * (1 - v)); }
+      k.blank(CX, CT, CWd, FY - CT);
+      k.line(CX - 2, CT, CWd + 4, 3);
+      k.line(CX, CT, 2, FY - CT); k.line(CX + CWd - 2, CT, 2, FY - CT);
+      for (var py = CT + 10; py < FY - 2; py += 10) k.line(CX + 2, py, CWd - 4, 1);
+      k.line(CX + 4, CT + 3, 1, FY - CT - 3); k.line(CX + CWd - 5, CT + 3, 1, FY - CT - 3);
+      var bh = FY - CT - 6, bw = CWd - 14;
+      for (var bt = 0; bt <= bh; bt++) k.line(CX + 6 + Math.round(bt * bw / bh), FY - 3 - bt, 2, 1);
+      var lw = LABEL[0].length + 6, lx = CX + Math.round((CWd - lw) / 2), ly = CT + 13;
+      k.blank(lx, ly, lw, 11); k.line(lx, ly, lw, 1); k.line(lx, ly + 10, lw, 1); k.line(lx, ly, 1, 11); k.line(lx + lw - 1, ly, 1, 11);
+      k.bitmap(LABEL, lx + 3, ly + 3);
+      if (cheerT > 0 && f2 === 0) k.bitmap(CHECK, CX + CWd / 2 - 3, CT - 20);
+      if (floorDoc) k.doc(floorDoc.x, FY - 10);
+      [A, B].forEach(function (c) {
+        var top = k.sprite(c.x, FY, look(c, tick));
+        if (c.carry && !c.crouch) k.doc(Math.round(c.x) - 4, top - 11);
+        if (c.say) k.say(c.say, c.x, c.carry && !c.crouch ? top - 11 : top);
+        c.top = top;
+      });
+      if (flying) {
+        var u = flying.u / flying.T;
+        k.doc(flying.x0 + (flying.x1 - flying.x0) * u, flying.y0 + (flying.y1 - flying.y0) * u - flying.peak * 4 * u * (1 - u));
+      }
+    }
+    function poke(x, y) {
+      var who = hitCrew(A, FY, x, y) ? A : hitCrew(B, FY, x, y) ? B : null;
+      if (!who) return false;
+      if (who === A && A.carry && A.state === 'hold' && !floorDoc) {
+        // Startled into dropping it.
+        floorDoc = { d: A.carry, x: Math.round(A.x + 12) }; A.carry = null; A.say = 'BANG'; A.sayT = 8; A.state = 'stare'; A.t = 3;
+        return true;
+      }
+      if (who.state === 'walk') { who.say = 'BANG'; who.sayT = 8; return true; }
+      startle(who);
+      return true;
+    }
+    function hit(x, y) { return hitCrew(A, FY, x, y) || hitCrew(B, FY, x, y); }
+    for (var w = 0; w < 6; w++) step();
+    return { W: W, H: H, step: step, draw: draw, poke: poke, hit: hit };
+  }
+
+  // ---------- Footer: one T1CK pottering along the line ----------
+  function walkScene(k, cv) {
+    var H = 40, W = 160, FY = 40, tick = 0;
+    var c = crew(30, 1, 7); c.state = 'sleep'; c.t = 0; c.carry = false;
+    var dropped = null;
+    function resize(cw) {
+      W = Math.max(60, Math.floor(cw / 2));
+      c.x = Math.max(10, Math.min(W - 10, c.x));
+      if (dropped && dropped.x > W - 10) dropped = null;
+      return { W: W, H: H };
+    }
+    function next() {
+      var r = Math.random();
+      if (r < .1) { c.state = 'sleep'; c.t = Math.floor(rnd(40, 90)); c.walking = false; return; }
+      if (r < .45) { c.state = 'stop'; c.t = Math.floor(rnd(6, 22)); c.walking = false; return; }
+      if (r < .6) c.face = -c.face;
+      c.state = 'walk'; c.t = Math.floor(rnd(14, 60)); c.run = chance(.2);
+    }
+    function step() {
+      tick++; tickCrew(c);
+      switch (c.state) {
+        case 'walk':
+          // Something on the line ahead? Pick it up.
+          if (dropped && !c.carry && Math.abs(dropped.x + 4 - c.x) < 3) { c.state = 'grab'; c.t = 2; c.crouch = true; c.walking = false; break; }
+          c.x += c.face * (c.run ? 3 : 2); c.walking = true;
+          if (c.x < 10 || c.x > W - 10) { c.x = Math.max(10, Math.min(W - 10, c.x)); c.face = -c.face; }
+          if (--c.t <= 0) next();
+          break;
+        case 'stop':
+          if (c.t === 3 && chance(.3)) c.talk = 3;
+          if (--c.t <= 0) {
+            if (c.carry && chance(.3)) { c.state = 'put'; c.t = 2; c.crouch = true; }
+            else next();
+          }
+          break;
+        case 'grab': if (--c.t <= 0) { c.crouch = false; c.carry = true; dropped = null; c.hop = chance(.5) ? 4 : 0; next(); } break;
+        case 'put': if (--c.t <= 0) { c.crouch = false; c.carry = false; dropped = { x: Math.round(c.x + c.face * 10 - 4) }; next(); } break;
+        case 'sleep': break;
+      }
+      if (!c.carry && !dropped && c.state === 'walk' && chance(.004)) { dropped = { x: Math.round(Math.max(4, Math.min(W - 12, c.x + c.face * 40))) }; }
+    }
+    function draw() {
+      k.clear(W, H);
+      if (dropped) k.doc(dropped.x, FY - 10);
+      var top;
+      if (c.state === 'sleep') {
+        k.pose(SLEEP, c.x, FY, c.face); top = FY - 8;
+        for (var z = 0; z < 3; z++) { var zt = (tick + z * 5) % 15; if (zt < 10) k.bitmap(ZED, c.x + 4 + z + Math.floor(zt / 3), FY - 12 - zt); }
+      } else top = k.sprite(c.x, FY, look(c, tick));
+      if (c.carry && !c.crouch && c.state !== 'sleep') { k.doc(Math.round(c.x) - 4, top - 11); top -= 11; }
+      if (c.say) k.say(c.say, c.x, top);
+    }
+    function hit(x, y) { return hitCrew(c, FY, x, y); }
+    function poke(x, y) {
+      if (!hit(x, y)) return false;
+      c.say = 'ASK'; c.sayT = 8;
+      return true;
+    }
+    return { W: W, H: H, fluid: true, resize: resize, step: step, draw: draw, poke: poke, hit: hit };
+  }
+
+  // ---------- Booking confirmation: holding your request ----------
+  function doneScene(k) {
+    var W = 56, H = 48, FY = 46, tick = 0;
+    var c = crew(28, 1, 5), wait = 0;
+    function step() {
+      tick++; tickCrew(c);
+      wait++;
+      if (wait === 6 || wait === 10) c.hop = 4;
+      if (wait === 18 && chance(.4)) c.face = -c.face;
+      if (wait === 26 && chance(.5)) c.talk = 4;
+      if (wait > 34) { wait = 0; if (chance(.5)) c.face = -c.face; }
+    }
+    function draw() {
+      k.clear(W, H);
+      k.line(8, FY, W - 16, 2);
+      var top = k.sprite(c.x, FY, look(c, tick));
+      k.doc(Math.round(c.x) - 4, top - 11);
+      if (wait >= 6 && wait < 16 && tick % 2 === 0) k.bitmap(CHECK, c.x + 8, top - 18);
+      if (c.say) k.say(c.say, c.x, top - 11);
+    }
+    function hit(x, y) { return hitCrew(c, FY, x, y); }
+    function poke(x, y) { if (!hit(x, y)) return false; startle(c, 'BANG'); return true; }
+    return { W: W, H: H, step: step, draw: draw, poke: poke, hit: hit };
+  }
+
+  // ---------- 404: lost, with a map ----------
+  function lostScene(k) {
+    var W = 120, H = 60, FY = 56, tick = 0;
+    var c = crew(56, 1, 9); c.state = 'read'; c.t = 14; c.upside = false;
+    var mapDown = null;
+    function next() {
+      var r = Math.random();
+      if (r < .35) { c.state = 'read'; c.t = Math.floor(rnd(10, 24)); if (chance(.35)) c.upside = !c.upside; return; }
+      if (r < .65) { c.state = 'look'; c.t = 12; return; }
+      c.state = 'walk'; c.tx = Math.round(rnd(18, W - 18));
+    }
+    function step() {
+      tick++; tickCrew(c);
+      switch (c.state) {
+        case 'read': if (c.t === 6 && chance(.25)) { c.upside = !c.upside; } if (--c.t <= 0) next(); break;
+        case 'look':
+          if (c.t === 12 || c.t === 8 || c.t === 4) c.face = -c.face;
+          if (c.t === 10) { c.say = 'ASK'; c.sayT = 8; }
+          if (--c.t <= 0) next();
+          break;
+        case 'walk':
+          var dx = c.tx - c.x;
+          if (dx) { c.face = dx > 0 ? 1 : -1; c.x += Math.sign(dx) * Math.min(2, Math.abs(dx)); c.walking = true; }
+          else { c.walking = false; next(); }
+          break;
+        case 'dropped': if (--c.t <= 0) { c.state = 'fetch'; } break;
+        case 'fetch':
+          var tx = mapDown.x + 6, d2 = tx - c.x;
+          if (Math.abs(d2) > 0) { c.face = d2 > 0 ? 1 : -1; c.x += Math.sign(d2) * Math.min(2, Math.abs(d2)); c.walking = true; }
+          else { c.walking = false; c.state = 'grab'; c.t = 2; c.crouch = true; }
+          break;
+        case 'grab': if (--c.t <= 0) { c.crouch = false; mapDown = null; c.upside = chance(.5); c.state = 'read'; c.t = 10; } break;
+      }
+    }
+    function draw() {
+      k.clear(W, H);
+      k.line(0, FY, W, 2);
+      if (mapDown) k.solid(MAP, mapDown.x, FY - MAP.length, false, mapDown.up);
+      var top = k.sprite(c.x, FY, look(c, tick));
+      if (!mapDown) {
+        var reading = c.state === 'read';
+        var mx = c.face > 0 ? Math.round(c.x) + 2 : Math.round(c.x) - 16;
+        var my = top + (reading ? 4 : 7);
+        if (c.crouch) my = top + 6;
+        k.solid(MAP, mx, my, c.face < 0, c.upside);
+      }
+      if (c.say) k.say(c.say, c.x, top);
+    }
+    function hit(x, y) { return hitCrew(c, FY, x, y); }
+    function poke(x, y) {
+      if (!hit(x, y)) return false;
+      if (!mapDown && c.state !== 'grab') {
+        mapDown = { x: Math.round(Math.max(2, Math.min(W - 17, c.x + c.face * 14 - 7))), up: c.upside };
+        c.state = 'dropped'; c.t = 4; c.walking = false; startle(c, 'BANG');
+      } else startle(c, 'ASK');
+      return true;
+    }
+    return { W: W, H: H, step: step, draw: draw, poke: poke, hit: hit };
+  }
+
+  var SCENES = { sort: sortScene, walk: walkScene, done: doneScene, lost: lostScene };
+  var live = [];
+  Array.prototype.forEach.call(document.querySelectorAll('canvas[data-scene]'), function (cv) {
+    var make = SCENES[cv.getAttribute('data-scene')];
+    if (!make) return;
+    var g = cv.getContext('2d');
+    var s = make(kit(g), cv);
+    s.cv = cv; s.g = g; s.scale = +cv.getAttribute('data-scale') || 3;
+    cv.width = s.W; cv.height = s.H;
+    live.push(s);
+    function at(e) {
+      var r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * s.W / r.width, y: (e.clientY - r.top) * s.H / r.height };
+    }
+    cv.addEventListener('click', function (e) { var p = at(e); if (s.poke(p.x, p.y)) s.draw(); });
+    cv.addEventListener('mousemove', function (e) { var p = at(e); cv.style.cursor = s.hit(p.x, p.y) ? 'pointer' : ''; });
+  });
+
+  function fit(s) {
+    var cw = s.cv.parentNode.getBoundingClientRect().width;
+    if (!cw) return;
+    if (s.fluid) {
+      var d = s.resize(cw);
+      if (s.cv.width !== d.W) { s.W = d.W; s.cv.width = d.W; s.g.imageSmoothingEnabled = false; }
+      s.cv.style.width = d.W * 2 + 'px'; s.cv.style.height = d.H * 2 + 'px';
+      s.draw();
+      return;
+    }
+    var sc = cw >= s.W * s.scale ? s.scale : cw / s.W;
+    s.cv.style.width = Math.floor(s.W * sc) + 'px'; s.cv.style.height = Math.floor(s.H * sc) + 'px';
+  }
+  function fitAll() { live.forEach(fit); }
+  fitAll();
+  window.addEventListener('resize', fitAll);
+  document.addEventListener('arcero:view', function () { setTimeout(fitAll, 0); });
+  live.forEach(function (s) { s.draw(); });
+  window.__miniStep = function (n) { for (var i = 0; i < (n || 1); i++) live.forEach(function (s) { s.step(); s.draw(); }); };
+
+  if (still) return;
+  var last = 0;
+  function frame(ms) {
+    if (ms - last >= 1000 / FPS) {
+      last = ms;
+      live.forEach(function (s) {
+        if (s.cv.offsetParent === null) return;
+        var r = s.cv.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        if (!s.sized) { fit(s); s.sized = true; }
+        s.step(); s.draw();
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
