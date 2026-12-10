@@ -1073,6 +1073,56 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
 @keyframes cmPing { 0%, 100% { opacity: .3; } 35%, 65% { opacity: 1; } }
 .glyph.big.gl-cm .cm-sat { animation: cmDrift 6s ease-in-out infinite; transform-box: view-box; transform-origin: 100px 100px; }
 @keyframes cmDrift { 50% { transform: translateY(-4px) rotate(-3deg); } }
+/* Arcero Comms page */
+.glyph.hero.gl-cm .cm-wave { animation: cmPing 2.8s cubic-bezier(.37, 0, .63, 1) infinite; }
+.glyph.hero.gl-cm .cm-sat { animation: cmDrift 6s ease-in-out infinite; transform-box: view-box; transform-origin: 100px 100px; }
+.cm-offer { margin: 14px 0 0; color: #6fb2ee; font-size: 16px; font-weight: 500; }
+.cm-win { min-width: 720px; display: grid; grid-template-columns: 210px minmax(0, 1fr); font-size: 14px; text-align: left; }
+.cm-side { border-right: 1px solid #1c1c1c; padding: 20px 12px; display: flex; flex-direction: column; gap: 2px; }
+.cm-h { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: #5f5f5f; padding: 14px 10px 6px; }
+.cm-h:first-child { padding-top: 0; }
+.cm-ch { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; color: #8a8a8a; }
+.cm-ch i { font-style: normal; color: #4a4a4a; }
+.cm-ch.on { background: #141414; color: var(--fg); }
+.cm-new { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #6fb2ee; }
+.cm-main { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 360px; }
+.cm-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #1c1c1c; }
+.cm-top b { color: var(--fg); font-weight: 600; }
+.cm-top span { color: #6a6a6a; font-size: 12px; }
+.cm-msg { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; opacity: 0; animation: cmMsg 12s infinite; animation-delay: calc(var(--i) * 1.4s + .4s); }
+.cm-msg p { margin: 0; }
+.cm-av { width: 34px; height: 34px; border-radius: 10px; background: #1c1c1c; color: var(--fg); display: grid; place-items: center; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.cm-av.arc { background: var(--fg); }
+.cm-av.arc svg { width: 11px; height: auto; fill: var(--bg); }
+.cm-who { color: var(--fg); font-weight: 600; font-size: 13px; }
+.cm-who span { color: #5f5f5f; font-weight: 400; margin-left: 8px; font-size: 12px; }
+.cm-text { color: #bdbdbd; margin-top: 3px !important; }
+.cm-sys .cm-text { color: var(--fg); }
+.cm-file { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #262626; border-radius: 10px; background: #0e0e0e; font-size: 12px; color: var(--muted); }
+.cm-file b { color: var(--fg); font-weight: 600; margin-right: 4px; }
+.cm-file svg { width: 15px; height: 15px; fill: none; stroke: var(--fg); stroke-width: 1.3; stroke-linejoin: round; }
+.cm-input { margin-top: auto; padding: 11px 14px; border: 1px solid #262626; border-radius: 10px; color: #5f5f5f; font-size: 13px; }
+@keyframes cmMsg { 0% { opacity: 0; transform: translateY(8px); } 6%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cm-msg { animation: none; opacity: 1; } .glyph.hero.gl-cm .cm-wave, .glyph.hero.gl-cm .cm-sat { animation: none; } }
+/* Publication covers: soft satin light with the Arcero lockup in white */
+.cover.ember, .cover.tide, .cover.bloom, .cover.dusk { background-color: #d6e6ff; background-size: cover; background-position: center; container-type: inline-size; }
+.cover.ember { background-image: url(data:image/webp;base64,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); }
+.cover.tide { background-image: url(data:image/webp;base64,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); }
+.cover.dusk { background-image: url(data:image/webp;base64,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); }
+.cover.bloom { background-image: url(data:image/webp;base64,UklGRm4GAABXRUJQVlA4IGIGAADQQACdASpAAcgAPlEmj0YjoiEhJbFp0HAKCWdu/GOhEPcVHV3zExq77IRFPlP9Z8d857n8A//u//cSP389ieHV/5AW+n8xkqnCdY38cXfIdZme/AMUuOJtlu39ortzfoWvKUbEq8eF4MW8nOR2zxX34sU3upZZrjed4AZ8Zei2Wba3OQfHFlissdto4IPjNhnBhql/NB29i3ut9DCocBRr447GgvMMtBKrxh+aqzvSV2L0k3XATE0qIlizM0ESsXFkH2gU0SDJGPWXh4JMhJKu5Nw5NZaee6IDVe4Ppe19m65AFKhzUBawp4X00HckygwDZl6cBPULTSX1DqyqNpRbkI5gpAZNmX9BwEdYn7E1cZJ7RkYzFUDXySwj7vVlwMxsLkx/MBPuI2JavLSDdDMmiqTL/a/0SKk7ooEgQ0PAg08/J0ATl3qqFSchJfK5AWVRKbun3WCdbbd8rDdW0/UJljPJAQlPYZ2/LBOvHRbz7Ez6mkGySGEGT247U2iCK9a9gZ/2j2r07fb+F/xozRzudwEC/tbSmKAHzJTlrPIxYVZS52hgnJb+dpNcC4fqB3Pjoj/m5x3UgmGXyvHWKviCItnPwTjO/DG3jYjRYt28rRQ6OXmX8rr8oMp4pYYpHesQUlWl/q/7vjgigFYEOBnTcNXtpNVPgnhFf84sE8/6/2mUzkjYvzcLaqow2dwTqAD+/7wTGrLq9+3mpMjAAnJHO2o4MEfcfEe0+LcOOMuwU3AtZ216xs0jKrfq2yUzUSvSCNbvzAA3ruCqAtMcl/SDA8Ua/R09QXwIfTvRP6f+RUpbD1M8+eys0JTB3LfgZ8AVCytwEmAeefs8+e3bL4EYYtJcI+1YQS79YpceeJipJjYs58jj6+ds0h6CFTqmmLICEofyjqJR4TFB4wzqvhJ32BO95dgCj7486jQ9/8m2bJBt34rDXHCyIwuf/uTY5ajArISpY+vu7xqAAdUXRzWGbe2EOs+J/LR/tOq3Gk6NsqlcsxfTEl7bAnZdLTdNTOpaYY36ieSXb+ZuxnjHZiFSc62aLgNyFsQnLbsNGbMnABPh6k+oDkUdphu0AqyQ202XSRbLUmpICi6FczrPWT1pnZjAzU1gwYkdGF2hV0WjpuKLF/0zFVROA+Kud9Cy61nlZW2QNOZHWuAX63ESFlpbAfYL3Lslf6KXwbnBA98QsRK96WJ3cdDR+74NH/4bEF1xkU/QAqOd4PcPBkbn9tR+MeD0Aqq3nd7CklK3FXjjyE7BGJy2jkiMfXGSkJza5ypxn3s03SGPKPSBmxYp0uli9k7dxAOQFi//VNuxbUOc7FoOR9LNSPYdwmLlCNsDa/fvpP8iLPmdfNXJzmeWeHBaywT992nDhr0nETmJ0+LV9r2Qm/fbnEzmSNp5Zo40rEj9r997RpdTh3VPVYYv8ZcEbIbPywVpYHVEx3FLW+l8v2ge2ZVKDVT3Pc9G+60VZbj3CIFJQRy+fiea/wy53tjOvdySMgbgndR73vc9hPHCjuHnrbNFyzonPtfYfUqzXJoqe74wNqfFAlrHKtTfe2FdlopbMLg3DDP3lqKQucqkFlVfe/Pr9Vy4Mgp3vbNUFmqb1HIA+uBQZvIqb0poPfuYBg9G2ANYDE+25kkeUsgtHrXOch0p0+xD1/pYuYg9xJpURB3he/uFA3Dap/2XvInE+I7O5p+lB0ptaftQEf2wQQUdWobz3EMjRh9RTx/cf+51qWGoROKvRvi1N/2fXLMIWZt1sXz5W1FiThSp/VVh0QK8uh0O6DEnt9CKslgy+8zWiy+qyaeLznWvMSj+CvPt0xllz1o37WOE3RGgk7SdeCZwZtD6iov81XrUi3mPlH1MoiTnNwgBUZi/ik8QPaa3I/FxBcfC479eu0fWU8W0AKwFkcrHdjBsHWHMSuzEzaUnECYVBdJx39Rw0TwsoKTByWx+TOrX0Z2CtN81yhrQRpNC0A6tqqvyhUU6GpdFzmE0el8sbILS8sLOiqevfwj3+1AKcBE2ED6p+oOPXZVOx+8kHJV4wrZlVQ1xkk90XYhxNaO6M3VZfUO1EzBweSaootQ3oNRBCJnMl6DwsqxN2+e2wfHN93L9Xqe48iUEA6jhNwK+8MUXYZKBV9QB8Rdwi58Y4IgIu81ss6/nlnU2Lwk17vP1M99uJ9ZMjoygmfAAAA==); }
+.cover.ember::after, .cover.tide::after, .cover.bloom::after, .cover.dusk::after { opacity: .22; }
+.cover.ember::before, .cover.tide::before, .cover.bloom::before, .cover.dusk::before {
+  content: "Arcero"; position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding-left: .8em; white-space: nowrap; color: #fff;
+  font: 600 clamp(30px, 10cqw, 132px)/1 var(--font); letter-spacing: -0.04em;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201280'%3E%3Crect%20width='1024'%20height='803'%20fill='%23fff'/%3E%3Crect%20y='1024'%20width='1024'%20height='256'%20fill='%23fff'/%3E%3C/svg%3E") 0 .137em / .582em .727em no-repeat;
+  filter: drop-shadow(0 2px 18px rgba(40, 60, 120, .16));
+}
+/* Post colours: Why we started is blue and navy, Arcero Direction is purple */
+.cover.tide { background-image: url(data:image/webp;base64,UklGRrQGAABXRUJQVlA4IKgGAAAQWACdASpAAcgAPlEkj0WjoikTqCUgkAUEs7dwZFcAbar04qURt4V38ZOJxPJ/AN7+4l/wL/9+vI7Pd/rvgAt9e34mNXrZC2L1lY+n1dNYMhY1XYIKzbmACwGdN7AmYRgpL+2yOs0Z+UBvFq1pqqXKHhVycBHnIgjIJ0Ad/T8ash8G/LxuyqRvgunwdryPWNK4SbE0/7IVAtTjSe+r3FJvUqb6+xzQIqsdbOzhBinUDDrfL+hamKj5ukdVuwtdHbiKyPS8ngE24R+sVYRpzr6lptIbLIu+deUTM6bnRxu/aRJEbdi8OR2ajOBDJO+sVICPYbxhOYwfhOPGQwt2nCm5Qzi5MxLWeXwrPK3lK4yFd/X4hQrgFsfsz3OGOwfs8zUh2Tc8NNaIZ1jDnTUHePCQOrqiOcNlLhOSftL+ne/BUui9xAUNZZXgQfPq34Ft92k9FUSNyJwlO1JnfqDgj6+RVn1cBD4Hcmg7evNMiufLKnMOTnW6WUqLKyJEQQCsPJPGL4c9fVhaX7/RCG7Gd2oh0N/lkT+e/ceukzaiZR/SjbQqFnuH0spWcxLnLLq/LRTuV+tH8HkUymddVzaGufHx0uCsB4xMqr7aMSnuzaOf8fyNo/5jd3wNwRT/h5/ybQa6BhxLmfp7jAtiDMTRMJv+HqTiUWW6R/WMc3UVzBy+/s+oPZGFBk5LHHendJtPCCHGINYwD94Y5vQ3UL6p6DZ41IHRMxVnh/81GOXdd1jRG0K7KjiOBDz0NPqUwYeXFlH9FJunxJjnJAkFEbC/zLf1s+du776RRcQ5p16w8/rcAml/ywhg6Po7iZvjvKadllwZrdrEoHju7ALqVcqxdeQxgSJXbtCagK0WYNDteOkYjCXEfmHMuyzZHpVA1kzDLLiM7jkN6o7RUtTGvfb5hxhXXyFKZkgwG9+hwIUI9jn1jZFNW6bYj6KQAAD+/JhVVMH/8RQH7gafLleH/4391/KnoqFpuZR/e6mYPyKlTZmUfTTexygF7z+/p3mJjK1bIrpSRLT4jpgVqiFfioBUfvz7krZUANjyQCqerCpO2dH4N7eeCBa2xVGZw+9th1JOhW9rhWoxR6xZcRT4djT4wCuKUhVcsIzgSniX3QuOawW7j4Vyh15Aytw01EiHFKGatVOBoV6Mu33EV+TByxvINV7ckQ21W4/2zzfzY7Xje4zgvc0HBb/QpqtzEyWKPqIPHMFlBjpJpYQi2tSFBRREjP1ob4Q6ZXcPjNiLi6Kwsp3dSu4XMy/83RxFGJEjsmejjKzoXtdhVqXWgorL0+R93lxMZJkyNte8oEJgXepb9h+CCoH2WINwVYuT0OKj+ZrpO8DXNnbLOUNFS7mEvWZnJ5aRfML8xCWgHRVTU4qgdTK0n/k3C79+DjMkwTkJkdzaSze+TSs6pvteLspucbxcAFcAtJHV81pRKWBAd5Befleokw8qcH/pSFT8IV7L2nD6uK/Jh44kf2cNTGtnzK2MJvh9Tj9LWxsmfzMesWyZa+/lqXqwNV3b5Zs/oWLOo54Q/ZXT/R/QMjuTP1KXKAVyQN/+AEOBvCFJCX4eIRPxXZMp1VDQJ3FBlcbxBKAS9vi678msDLquaMQhrNBWolAbSlxIm7tZqzm0JjN95XRkUAVTf875K72o6mzez2np+81bhY9A6WdxJJn0T/xXBcxrhoFk8DI1f5kkcaOIx08ExKak0R9BFJzjkSLkMP9uQef9940/hgEeauqPw8ymVftlJyBMw6x/cmzs1iJsGAXSkUWucu/EpbLQyForzNcCI+fiIH56Nv64RQQeAOtoHc0+PAxDac7dxM2BGlZBOdyrlr1RAzWNCjwjDe0bP2j9SIGy0xMpyQTWTMFiyx8kiG7VlhjHH8m2HlgV72R6bAT3zItyA+w2GAU4mGpPyjtlp6RDmH5Mf503jcziEu/qczKl4y2koGlVQSHhrwZXflpbXoJUBiNS7W3XgAQBnP9FZZEwrnESV7Ox7YoNDO3mztVGuZyyZUHu/aW//dbGZhxQDHwOC4hA06Tl6wAuuhrLKf3NF0k8gV9+EXYLtNC+dWlJI/93UR9D2wDPQ787JgO5XG6DNm74bf2vjT7ECEJSaxTA4iNkHE1P95jrVzuTy1YdA1CmLbIYatpB1oXX3cr2TH5NruOI/C/CIoVrlLfsql/iv6tF6i4cKoAArmsQ3xIjz5ah9WbfPcHPADCdz07xfjloj4AfLNelzsDzsPorinsOnlg3g1mi2uvPr12uq7u+akMaU338r0lQAAA=); }
+.cover.dusk { background-image: url(data:image/webp;base64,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); }
+
+
 @media (prefers-reduced-motion: reduce) { .gl-cm .cm-wave, .gl-cm .cm-sat { animation: none !important; } }
 
 @media (max-width: 560px) {
@@ -1202,6 +1252,7 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
       <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Arcero</span> Comms</h2>
       <p class="ap-sub">A better way to talk with your team, and keep up with Arcero updates.</p>
       <div class="ap-links">
+        <a class="ap-link" href="#comms" data-view="comms">Learn more<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
         <a class="ap-link" href="#book" data-view="book">Request 3 licences to use Arcero Comms free, 6 months each<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
       </div>
     </section>
@@ -1637,6 +1688,71 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
     </section>
   </main>
 
+  <main id="comms" class="tool-page" hidden>
+    <section class="tool-hero">
+      <svg class="glyph hero gl-cm" viewBox="0 0 200 200" role="img" aria-label="Arcero Comms logo: a solid satellite with its signal"><rect class="tile" x="14" y="14" width="172" height="172" rx="42"/><g class="g-mark"><g class="cm-sat"><g transform="translate(100 100) rotate(45)"><rect class="cm-solid" x="-50" y="-17" width="29" height="34" rx="4"/><rect class="cm-solid" x="21" y="-17" width="29" height="34" rx="4"/><rect class="cm-solid" x="-17" y="-25" width="34" height="50" rx="6"/><path class="cm-wave" d="M-20 -38A30 30 0 0 1 20 -38"/></g></g></g></svg>
+      <div class="tool-hero-copy">
+        <p class="label">Tool</p>
+        <h1><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Arcero</span> Comms</h1>
+        <p class="lede">A better way to talk with your team, and keep up with Arcero updates.</p>
+        <div class="cta-row hero-dl"><a class="cta" href="#book" data-view="book">Request free licences</a></div>
+        <p class="cm-offer">3 licences, 6 months each, free.</p>
+      </div>
+    </section>
+
+    <section class="diagram-block" aria-labelledby="cm-label">
+      <p class="label" id="cm-label">One project, one conversation</p>
+      <div class="diagram-scroll">
+        <div class="cm-win" role="img" aria-label="Arcero Comms open on the Line 70 Upgrade project. The lead engineer shares P&amp;ID sheet 3, Rev C, with two markups to close. The designer replies that both are closed and Rev D is going up. Arcero posts that Rev D is now the master copy and the project is at 68 percent. An Arcero updates channel sits in the sidebar with a new post.">
+          <div class="cm-side">
+            <span class="cm-h">Projects</span>
+            <span class="cm-ch on"><i>#</i>line-70-upgrade</span>
+            <span class="cm-ch"><i>#</i>pump-house-p2</span>
+            <span class="cm-h">Team</span>
+            <span class="cm-ch"><i>#</i>design-office</span>
+            <span class="cm-h">Arcero</span>
+            <span class="cm-ch"><i>#</i>arcero-updates<b class="cm-new" aria-hidden="true"></b></span>
+          </div>
+          <div class="cm-main">
+            <div class="cm-top"><b># line-70-upgrade</b><span>6 members</span></div>
+            <div class="cm-msg" style="--i:0">
+              <span class="cm-av">LE</span>
+              <div><p class="cm-who">Lead engineer<span>09:12</span></p><p class="cm-text">P&amp;ID sheet 3 is back from review. Two clouds to close.</p>
+              <span class="cm-file"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z M9.5 1.5v3h3"/></svg><b>P&amp;ID-070-003</b>Rev C &middot; 2 markups</span></div>
+            </div>
+            <div class="cm-msg" style="--i:1">
+              <span class="cm-av">DS</span>
+              <div><p class="cm-who">Designer<span>09:20</span></p><p class="cm-text">Both closed in Markup. Rev D going up now.</p></div>
+            </div>
+            <div class="cm-msg cm-sys" style="--i:2">
+              <span class="cm-av arc"><svg viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg></span>
+              <div><p class="cm-who">Arcero<span>09:21</span></p><p class="cm-text">Rev D is now the master copy. Line 70 Upgrade is 68% done.</p></div>
+            </div>
+            <div class="cm-input">Message #line-70-upgrade</div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Talk about the work right next to it.</p>
+    </section>
+
+    <section class="ways">
+      <p class="label">How it works</p>
+      <ul class="way-list">
+        <li><h2>Talk by project</h2><p>Every project gets its own space.</p></li>
+        <li><h2>Share the work</h2><p>Files, markups and tags, always the latest.</p></li>
+        <li><h2>Stay up to date</h2><p>Arcero updates arrive in the same place.</p></li>
+      </ul>
+    </section>
+
+    <section class="page-end">
+      <h2>Want to try Arcero Comms?</h2>
+      <div class="cta-row">
+        <a class="cta" href="#book" data-view="book">Request free licences</a>
+        <a class="cta ghost" href="#home" data-view="home">Back to home</a>
+      </div>
+    </section>
+  </main>
+
   <main id="privacy" class="legal" hidden>
     <section class="legal-head">
       <p class="label">Privacy</p>
@@ -1695,7 +1811,7 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
         <div class="road-body">
           <h2><span class="tool-name"><svg class="tool-logo" viewBox="0 0 1024 1280" aria-hidden="true"><rect width="1024" height="803"/><rect y="1024" width="1024" height="256"/></svg>Arcero</span> Comms</h2>
           <p>A better way to talk with your team, and keep up with Arcero updates.</p>
-          <a class="ap-link" href="#book" data-view="book">Request 3 licences to use Arcero Comms free, 6 months each <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="ap-link" href="#comms" data-view="comms">Learn more <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
       <li class="road-here" aria-label="We are here">
@@ -1791,8 +1907,8 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
 <script>
 (function () {
   var views = {};
-  ['home', 'help', 'book', 'wf', 'markup', 'standard', 'privacy', 'pubs', 'post', 'lost', 'road'].forEach(function (k) { views[k] = document.getElementById(k); });
-  var toolViews = { wf: 1, markup: 1, standard: 1 };
+  ['home', 'help', 'book', 'wf', 'markup', 'standard', 'privacy', 'pubs', 'post', 'lost', 'road', 'comms'].forEach(function (k) { views[k] = document.getElementById(k); });
+  var toolViews = { wf: 1, markup: 1, standard: 1, comms: 1 };
 
   // Split the homepage headline into words for the first-load intro, then retire the intro.
   var h1 = document.querySelector('#home h1'), wi = 0;
@@ -1862,6 +1978,29 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
   // Publications. To add a post, add an entry at the top of POSTS.
   // category: Company, Engineering or Product. cover: ember, tide, bloom or dusk. body: paragraphs; start one with "## " for a heading.
   var POSTS = [
+    {
+      id: 'the-need-for-arcero-comms',
+      title: 'The need for Arcero Comms',
+      subtitle: 'Three tools showed us what came next: one connected Arcero, starting with how teams talk.',
+      date: 'December 10, 2026',
+      category: 'Product',
+      cover: 'ember',
+      body: [
+        'Project Workflow Master, Markup and Auto Standard Creator each solve a real problem. Building them taught us something bigger: the tools are most useful when they work together.',
+        '## After the first three tools',
+        'Files, markups and tags all lead back to people. Someone shares a drawing, someone marks it up, and someone needs to know a new revision is ready. Those conversations were still happening in emails, chats and phone calls, away from the work itself.',
+        'So the next step was not another separate tool. It was an Arcero ecosystem: one connected base that every tool, and every future integration and system, can be built on.',
+        '> Good tools solve one problem each. A good ecosystem lets them solve it together.',
+        '## Why communication comes first',
+        'Every project runs on conversations. If they live in Arcero, right next to the files and drawings they are about, everything else can connect to them.',
+        '- **Talk by project.** Every project gets its own space, so nothing gets lost in a busy inbox.',
+        '- **Share the work.** Files, markups and tags go where the team is already talking.',
+        '- **Stay up to date.** Arcero updates arrive in the same place, so you always know what is new.',
+        '## Built for what comes next',
+        'Arcero Comms is built with integration in mind. As Template Designer, 2D CAD and 3D CAD arrive, each one can plug into the same conversations, so your team stays in one place while Arcero grows around it.',
+        'You can request 3 free licences for Arcero Comms, each lasting 6 months. More to share soon.'
+      ]
+    },
     {
       id: 'arcero-direction',
       title: 'Arcero Direction',
@@ -1969,7 +2108,7 @@ header .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px;
     });
   });
   renderPubs('All');
-  var hashes = { '#services': 'help', '#roadmap': 'road', '#publications': 'pubs', '#privacy': 'privacy', '#help': 'help', '#book': 'book', '#workflow': 'wf', '#markup': 'markup', '#standard': 'standard' };
+  var hashes = { '#services': 'help', '#roadmap': 'road', '#publications': 'pubs', '#privacy': 'privacy', '#help': 'help', '#book': 'book', '#workflow': 'wf', '#markup': 'markup', '#standard': 'standard', '#comms': 'comms' };
   function route() {
     var h = location.hash;
     if (hashes[h]) show(hashes[h]);
